@@ -1,0 +1,11 @@
+{
+  "name": "skyscraper-short",
+  "private": true,
+  "type": "module",
+  "description": "A coded 3D Short: how a skyscraper survives. Every frame drawn by code.",
+  "dependencies": {
+    "@fontsource/poppins": "^5.0.0",
+    "puppeteer-core": "^23.0.0",
+    "three": "0.160.0"
+  }
+}

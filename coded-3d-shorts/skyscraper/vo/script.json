@@ -1,0 +1,84 @@
+{
+  "title": "How a skyscraper survives",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "beats": [
+    {
+      "name": "hook",
+      "sentences": [
+        "A plot of land, and a tower stacked a hundred floors high.",
+        "Looks like it could stand forever.",
+        "Until it starts sinking into the soft ground, and leaning.",
+        "So you add deep piles.",
+        "Concrete columns, as deep as a fifteen-story building, carry the weight past the soft ground.",
+        "That's the pile foundation."
+      ]
+    },
+    {
+      "name": "wind",
+      "sentences": [
+        "Then the wind picks up, and the tower sways, not with the wind, but across it.",
+        "Wind peels off its corners in swirls: left, right, left, shoving it each time.",
+        "So you notch the corners.",
+        "Stepped corners break the swirls up, and the push drops by up to forty percent.",
+        "Those are the notched corners."
+      ]
+    },
+    {
+      "name": "damper",
+      "sentences": [
+        "But near the top, people get seasick at their desks.",
+        "Even a slow, gentle sway is enough to turn your stomach.",
+        "So you hang a giant steel ball near the top.",
+        "Six hundred and sixty tonnes.",
+        "When the tower leans one way, the ball swings the other, and pulls it back.",
+        "That's the tuned mass damper."
+      ]
+    },
+    {
+      "name": "lightning",
+      "sentences": [
+        "Then a storm rolls in, and the tallest thing for miles gets hit.",
+        "Tall towers draw lightning: the Empire State Building gets hit about twenty-three times a year.",
+        "So you add a lightning rod.",
+        "A steel path from tip to ground, so the strike runs down the frame, not through the rooms.",
+        "That's the lightning rod."
+      ]
+    },
+    {
+      "name": "everything",
+      "sentences": [
+        "Now it has everything.",
+        "Except one thing."
+      ]
+    },
+    {
+      "name": "water",
+      "sentences": [
+        "The taps on the top floor run dry.",
+        "Pushing water a hundred floors up in one go takes so much pressure, the bottom pipes burst.",
+        "So you add water tanks on the way up.",
+        "Pumps lift water one stage at a time, and each tank feeds the floors below it.",
+        "Those are the water tanks."
+      ]
+    },
+    {
+      "name": "twist",
+      "sentences": [
+        "Years later, the biggest typhoon yet hits.",
+        "The ball swings a full meter, further than it ever has.",
+        "Your first instinct: lock it down before it breaks loose.",
+        "Rewind.",
+        "That swing is the damper working: shock absorbers under the ball turn every swing into heat.",
+        "Lock it, and all that energy stays in the tower.",
+        "This ball is real: it hangs in Taipei 101, and in 2015 a typhoon swung it just like this."
+      ]
+    },
+    {
+      "name": "rule",
+      "sentences": [
+        "The tallest towers aren't built to stand still.",
+        "They're built to sway."
+      ]
+    }
+  ]
+}
