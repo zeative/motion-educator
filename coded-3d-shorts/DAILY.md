@@ -83,7 +83,12 @@ EOF
   `<Channel name> <n>: <title>`. Push to `claude/adoring-faraday-npyaw6`. If the push is rejected because another
   channel pushed first: `git fetch origin claude/adoring-faraday-npyaw6 && git merge --no-edit FETCH_HEAD`, then push
   again (retry network errors with a pause).
-- Send the owner `out/<slug>.mp4`, `cover.jpg` and `post.md` (SendUserFile, status proactive).
+- Pack the day's post for the owner's browser agent (from `coded-3d-shorts/`):
+  `python3 agent-kit/build_kit.py post <folder>/<slug>`. It writes `<slug>/out/post-<date>-<channel>.zip` (video,
+  cover, `post.md`, and `post.json` with every text ready to paste) and fails loudly if `post.md` is missing a
+  section or the X text is over 280 characters: fix `post.md` and run it again.
+- Send the owner `out/<slug>.mp4`, `cover.jpg` and that zip (SendUserFile, status proactive). The MP4 and cover are
+  for review; the zip goes to the agent as it is.
 - End with a short message in Indonesian: the channel, the title, why this topic, the length, the TikTok caption and
   the X post ready to paste, and anything they should know (a fact that was reshaped, a topic skipped).
 

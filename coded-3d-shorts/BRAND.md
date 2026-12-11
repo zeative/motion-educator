@@ -272,9 +272,9 @@ node ../../brand/tools/cover.mjs --channel engineering --frame out/cover/0041.00
 
 ## Upload routine (every day, per channel)
 
-The daily run sends `out/<film>.mp4`, `cover.jpg` and `post.md`. Then:
+The daily run sends `out/<film>.mp4`, `cover.jpg` and `out/post-<date>-<channel>.zip` (the video, the cover, `post.md` and `post.json` with every text ready to paste). A browser agent can do all of the steps below: hand it the zip and the brief in `agent-kit/START_HERE.md` (the setup kit is built by `agent-kit/build_kit.py`). By hand:
 
-1. **YouTube** (Shorts): upload the MP4; title and description from `post.md`; thumbnail as above; audience "not made for kids"; altered content "No".
+1. **YouTube** (Shorts): upload the MP4; title and description from `post.md`, with the "Facts and sources" list added under the description as `Sources:` (the channel description promises the sources under every video; `post.json` has it ready); thumbnail as above; audience "not made for kids"; altered content "No".
 2. **TikTok**: upload; caption from `post.md`; cover as above. Our narrator is a synthetic (text-to-speech) voice: if TikTok asks about AI-generated content, say yes.
 3. **Instagram**: Reel; caption from `post.md`; cover from the camera roll; "Also share to feed" on.
 4. **X**: post the MP4 with the X text from `post.md` (films are about 110 s, under X's 2 min 20 s limit for accounts without Premium).
@@ -293,6 +293,12 @@ The daily run sends `out/<film>.mp4`, `cover.jpg` and `post.md`. Then:
 | `<folder>/brand/stills/` | 540 px wide | clean frames used in the banners |
 | `<folder>/<film>/cover.jpg` | 1080×1920 | the film's cover / thumbnail |
 | `brand/fonts/` | woff2 | Poppins, Cinzel, Playfair Display (SIL Open Font License) |
+
+Every profile text, handle and fallback handle above lives in `brand/tools/channels.py`. After changing it, regenerate this file and the agent's `channels.json`:
+
+```bash
+python3 brand/tools/make_brand_md.py BRAND.md && python3 agent-kit/build_kit.py kit
+```
 
 Rebuild a channel's logo, banner and header after a change (texts in `brand/tools/build.mjs`, marks in `brand/tools/lib.mjs`):
 

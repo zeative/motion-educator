@@ -15,7 +15,9 @@ promise, story format, look, voice, sound and devices. Never borrow another chan
 | Daily run (WIB) | 01:17 | 03:17 (after pilot approval) | 05:17 (after pilot approval) |
 
 Platforms: YouTube Shorts, TikTok, Instagram Reels and X, all in English. Names, handles, profile texts, logos,
-banners, covers and the upload routine: `BRAND.md` (the name and handle checks are there too).
+banners, covers and the upload routine: `BRAND.md` (the name and handle checks are there too). The accounts are
+set up and posted to by a browser agent working from `agent-kit/` (`START_HERE.md` is its brief, `OWNER_CHECKLIST.md`
+the owner's part).
 
 How a daily film is made: `DAILY.md`. Each channel's identity: `<folder>/CHANNEL.md`. Its backlog and log:
 `<folder>/TOPICS.md`.

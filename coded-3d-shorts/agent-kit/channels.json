@@ -1,0 +1,268 @@
+{
+  "kit": "Load Bearing / Wild Inside / Before Engines: account setup and posting",
+  "built": "2026-12-11",
+  "timezone": "Asia/Jakarta (WIB, UTC+7)",
+  "platforms_in_order": [
+    "youtube",
+    "tiktok",
+    "instagram",
+    "x"
+  ],
+  "channels": [
+    {
+      "slug": "load-bearing",
+      "name": "Load Bearing",
+      "subject": "engineering",
+      "tagline": "How giant things stay standing.",
+      "post_slot_wib": "07:00",
+      "assets": {
+        "profile_picture": "assets/load-bearing/logo.png",
+        "logo_vector": "assets/load-bearing/logo.svg",
+        "youtube_banner": "assets/load-bearing/banner-youtube.png",
+        "x_header": "assets/load-bearing/header-x.png"
+      },
+      "youtube": {
+        "channel_name": "Load Bearing",
+        "handles_in_order": [
+          "loadbearing3d",
+          "loadbearing.3d",
+          "theloadbearing3d"
+        ],
+        "description": "Every giant structure is in a fight it can't see: wind, weight, water, heat and earthquakes.\n\nLoad Bearing builds one of them per short, from an empty plot to the finished thing, and shows the force each part is there to beat. Then comes the twist: the fix your instinct says is right, and why engineers do the opposite.\n\nSkyscrapers, bridges, rockets, dams, tunnels and ships. Original 3D animation, real numbers, real places, and the sources for every fact under each video.\n\nA new short every day.",
+        "keywords": "engineering, how it works, structural engineering, skyscraper, bridge, rocket, dam, physics, science explained, 3D animation, engineering shorts",
+        "category": "Science & Technology",
+        "video_language": "English",
+        "audience": "No, it's not made for kids",
+        "altered_or_synthetic_content": "No"
+      },
+      "tiktok": {
+        "name": "Load Bearing",
+        "usernames_in_order": [
+          "loadbearing3d",
+          "loadbearing.3d",
+          "loadbearing_3d"
+        ],
+        "bio": "How giant things stay standing. A new 3D engineering short every day.",
+        "ai_generated_content_label": true
+      },
+      "instagram": {
+        "name": "Load Bearing | Engineering",
+        "usernames_in_order": [
+          "loadbearing3d",
+          "loadbearing.3d",
+          "loadbearing_3d"
+        ],
+        "bio": "How giant things stay standing 🏗️\nSkyscrapers, bridges, rockets, dams: built piece by piece in 3D.\nA new short every day.",
+        "account_type": "Professional > Creator",
+        "category": "Education",
+        "ai_label": true
+      },
+      "x": {
+        "name": "Load Bearing",
+        "handles_in_order": [
+          "loadbearing3d",
+          "loadbearing_3d",
+          "loadbearing3dhq"
+        ],
+        "bio": "How giant things stay standing. Skyscrapers, bridges, rockets and dams, built piece by piece in 3D animation. A new short every day.",
+        "hashtags": "#engineering + 1 topic tag"
+      },
+      "first_post": {
+        "folder": "first-posts/load-bearing/skyscraper",
+        "video": "first-posts/load-bearing/skyscraper/video.mp4",
+        "post_md": "first-posts/load-bearing/skyscraper/post.md",
+        "post_json": "first-posts/load-bearing/skyscraper/post.json",
+        "headline": "How a skyscraper survives",
+        "youtube": {
+          "title": "Why the tallest towers are built to sway",
+          "description": "Soft ground, typhoon winds, lightning, and taps 100 floors up. Five fixes keep a supertall tower standing, and the last one is a 660-tonne steel ball that swings on purpose.\n\nSources:\n- Piles \"as deep as a 15-storey building\" (~45 m): illustrative depth. Supertall piles commonly go tens of metres deep (Taipei 101's go about 80 m). (Taipei 101 structural case study, MIT, 2007)\n- Wind makes a tall tower sway across the wind, as vortices shed from alternate sides (vortex shedding; standard wind engineering)\n- Corner modifications cut the wind response by up to ~40%: Kwok, Wilhelm & Wilkie, Effect of edge configuration on wind-induced response of tall buildings, Engineering Structures 10, 1988 (chamfered corners: up to 40% along-wind, ~30% crosswind)\n- Taipei 101's tuned mass damper: 660 t, hung from the 92nd floor down to about the 87th, on public view (Guinness World Records, \"Largest tuned mass damper\"; Atlas Obscura / Slate, 2014)\n- Empire State Building is hit by lightning about 23 times a year (NOAA, cited by NASA Scientific Visualization Studio; other sources say 20–25)\n- Water can't be pumped 400 m in one stage: ~40 bar at the bottom of a 400 m column (hydrostatics: 1 bar ≈ 10 m of water), so tall towers pump in zones to intermediate tanks (standard plumbing design for high-rises)\n- Typhoon Soudelor, August 2015: Taipei 101's damper swung about 1 m, its largest movement recorded (Taipei 101 operator, reported by Taipei Times / Focus Taiwan, Aug 2015)\n- Hydraulic dampers under the ball turn the swing into heat (Taipei 101 TMD design, Thornton Tomasetti / Motioneering)\n\n#shorts #engineering #skyscraper #taipei101 #science"
+        },
+        "tiktok": {
+          "caption": "There's a 660-tonne steel ball hanging inside Taipei 101. In 2015 a typhoon swung it a full meter, and that's exactly its job 🏙️\n#engineering #skyscraper #taipei101 #physics #howitworks #learnontiktok"
+        },
+        "instagram": {
+          "caption": "Soft ground. Typhoon winds. Lightning. Dry taps on the 100th floor.\nEvery one of them can beat a tower, and every one has a fix.\nThe last fix is a 660-tonne ball that swings against the sway.\nTyphoon hits and the ball swings a full meter: lock it down, or let it swing?\n\n#engineering #skyscraper #architecture #taipei101 #physics #science #howitworks #explained"
+        },
+        "x": {
+          "text": "Inside Taipei 101 hangs a 660-tonne steel ball. In 2015 a typhoon swung it a full metre, and that's exactly its job. Here are the five fixes that keep a supertall tower standing. #engineering #taipei101"
+        },
+        "cover": {
+          "file": "first-posts/load-bearing/skyscraper/cover.jpg",
+          "frame_seconds": 41.0,
+          "note": "Frame at 41 s (the damper ball), title Why towers|are built|to sway. Where a platform only lets you pick a frame: 41 s."
+        },
+        "pinned_comment": "You can actually go and see this ball: it hangs between the 87th and 92nd floors of Taipei 101, open to visitors, and it even has its own cartoon mascots, the \"Damper Babies\". Which of the five fixes surprised you most?"
+      }
+    },
+    {
+      "slug": "wild-inside",
+      "name": "Wild Inside",
+      "subject": "animals and nature",
+      "tagline": "X-ray nature's toughest survivors.",
+      "post_slot_wib": "07:30",
+      "assets": {
+        "profile_picture": "assets/wild-inside/logo.png",
+        "logo_vector": "assets/wild-inside/logo.svg",
+        "youtube_banner": "assets/wild-inside/banner-youtube.png",
+        "x_header": "assets/wild-inside/header-x.png"
+      },
+      "youtube": {
+        "channel_name": "Wild Inside",
+        "handles_in_order": [
+          "wildinside3d",
+          "wildinside.3d",
+          "thewildinside3d"
+        ],
+        "description": "Some living things survive where they should die: fifty-degree deserts, Antarctic winters, forest fires, a hundred metres up a tree.\n\nWild Inside drops one of them into its world, lets the world attack, and then looks inside: the skin turns see-through and the adaptation that saves it lights up. Then comes the reading that looks wrong, and why it is the cleverest trick of all.\n\nOriginal 3D animation, real biology, and the sources for every fact under each video.\n\nA new short every day.",
+        "keywords": "animals, wildlife, nature, biology, animal facts, how animals survive, adaptation, x-ray, science explained, 3D animation, animal shorts",
+        "category": "Education",
+        "video_language": "English",
+        "audience": "No, it's not made for kids",
+        "altered_or_synthetic_content": "No"
+      },
+      "tiktok": {
+        "name": "Wild Inside",
+        "usernames_in_order": [
+          "wildinside3d",
+          "wildinside.3d",
+          "wildinside_3d"
+        ],
+        "bio": "X-ray nature's toughest survivors. A new 3D short every day.",
+        "ai_generated_content_label": true
+      },
+      "instagram": {
+        "name": "Wild Inside | Animal X-rays",
+        "usernames_in_order": [
+          "wildinside3d",
+          "wildinside.3d",
+          "wildinside_3d"
+        ],
+        "bio": "X-ray nature's toughest survivors 🐪\nDeserts, ice, fire: we look inside to see how they make it.\nA new 3D short every day.",
+        "account_type": "Professional > Creator",
+        "category": "Education",
+        "ai_label": true
+      },
+      "x": {
+        "name": "Wild Inside",
+        "handles_in_order": [
+          "wildinside3d",
+          "wildinside_3d",
+          "wildinside3dhq"
+        ],
+        "bio": "X-ray nature's toughest survivors. Deserts, ice, fire: we look inside each one to find the trick that keeps it alive. A new 3D short every day.",
+        "hashtags": "#animals + 1 topic tag"
+      },
+      "first_post": {
+        "folder": "first-posts/wild-inside/camel",
+        "video": "first-posts/wild-inside/camel/video.mp4",
+        "post_md": "first-posts/wild-inside/camel/post.md",
+        "post_json": "first-posts/wild-inside/camel/post.json",
+        "headline": "How a camel survives the desert",
+        "youtube": {
+          "title": "Why a camel lets its body run hot",
+          "description": "Fifty degrees, no water for days, a sand storm and a lunch made of thorns. We X-ray a camel to see how it survives, and the last trick looks like a fever.\n\nSources:\n- 50 °C in the shade — Ouargla, Algeria: 51.3 °C on 5 July 2018, Africa's highest reliably measured temperature (Weather Underground, Category 6, 2018; Axios, 2018).\n- Loses a quarter of its weight in water (25–30 %) and keeps going — FAO camel document x5525e; Nature, 1964; review in Rangifer (\"ship of the desert\").\n- Nostrils close, two rows of long lashes, a clear third eyelid that wipes the eye — Natural History Museum, London; Denver Zoo.\n- Cone-shaped papillae lining the mouth, tough lips — National Geographic, 2018; Natural History Museum, London.\n- The hump is fat, up to about 36 kg (80 lb); it shrinks and flops when the fat is used; lean body sheds heat — Library of Congress, Everyday Mysteries; Encyclopaedia Britannica; HowStuffWorks.\n- Drinks about 100 litres in roughly ten minutes — R. Irwin, Camel, Reaktion Books, 2010 (110 L in 10 min).\n- Oval red blood cells keep flowing in thick, dehydrated blood and swell to about twice their size (up to ~240 %) without bursting — Frontiers in Veterinary Science, 2023, doi:10.3389/fvets.2023.1236425; PLoS ONE, 2024 (PMC10927079).\n- Body temperature from about 34 °C to about 41 °C by day, the heat lost at night, about 5 litres of water saved a day; measured at Béni Abbès, Algerian Sahara — K. Schmidt-Nielsen, B. Schmidt-Nielsen, S. A. Jarnum and T. R. Houpt, \"Body temperature of the camel and its relation to water economy\", American Journal of Physiology 188: 103–112, 1957; Natural History Museum, London.\n\n#shorts #animals #wildlife #science #camel"
+        },
+        "tiktok": {
+          "caption": "Its body hits 41 °C and it doesn't sweat. That's not a fever: it's how it saves 5 litres of water a day.\n#animals #wildlife #nature #learnontiktok #camel #desert"
+        },
+        "instagram": {
+          "caption": "We X-rayed a camel.\nThe hump isn't water. The blood cells are oval.\nAnd by afternoon it's running a 41 °C \"fever\" on purpose.\nWhich one did you already know?\n#animals #wildlife #nature #science #explained #biology #camel #desert"
+        },
+        "x": {
+          "text": "A camel's body heats up to 41 °C and it doesn't sweat. It isn't a fever: it's how it saves 5 litres of water a day. We X-rayed one to see the whole trick. #animals #camel"
+        },
+        "cover": {
+          "file": "first-posts/wild-inside/camel/cover.jpg",
+          "frame_seconds": 92.0,
+          "note": "Frame at 92 s (the X-rayed camel with its heat core), title Why camels|run hot. Where a platform only lets you pick a frame: 92 s."
+        },
+        "pinned_comment": "Bonus fact: as a thirsty camel drinks, its oval red blood cells can swell to about 240 % of their size without bursting. Most animals' cells would pop. Which camel fact surprised you most?"
+      }
+    },
+    {
+      "slug": "before-engines",
+      "name": "Before Engines",
+      "subject": "history",
+      "tagline": "How people did impossible things without machines.",
+      "post_slot_wib": "08:00",
+      "assets": {
+        "profile_picture": "assets/before-engines/logo.png",
+        "logo_vector": "assets/before-engines/logo.svg",
+        "youtube_banner": "assets/before-engines/banner-youtube.png",
+        "x_header": "assets/before-engines/header-x.png"
+      },
+      "youtube": {
+        "channel_name": "Before Engines",
+        "handles_in_order": [
+          "beforeengines",
+          "before.engines",
+          "beforeengines.3d"
+        ],
+        "description": "Before engines, people still carried rivers across valleys, raised stones heavier than trucks and crossed oceans without a map.\n\nBefore Engines puts you in their place: you get the job and only what they had (wood, rope, stone, water and muscle). Watch it built by hand, step by step, and then the twist: the modern fix that would have failed, and what they did instead.\n\nOriginal 3D animation, real places and dates, and the sources for every fact under each video.\n\nA new short every day.",
+        "keywords": "history, ancient history, ancient engineering, romans, egypt, archaeology, how they built it, history explained, 3D animation, history shorts",
+        "category": "Education",
+        "video_language": "English",
+        "audience": "No, it's not made for kids",
+        "altered_or_synthetic_content": "No"
+      },
+      "tiktok": {
+        "name": "Before Engines",
+        "usernames_in_order": [
+          "beforeengines",
+          "beforeengines.3d",
+          "before.engines"
+        ],
+        "bio": "Impossible builds, no machines. Step into history, one 3D short a day.",
+        "ai_generated_content_label": true
+      },
+      "instagram": {
+        "name": "Before Engines | History",
+        "usernames_in_order": [
+          "beforeengines",
+          "beforeengines.3d",
+          "before.engines"
+        ],
+        "bio": "How people did impossible things without machines 🏛️\nRomans, Egyptians, Incas, sailors: step into their sandals.\nA new 3D short every day.",
+        "account_type": "Professional > Creator",
+        "category": "Education",
+        "ai_label": true
+      },
+      "x": {
+        "name": "Before Engines",
+        "handles_in_order": [
+          "beforeengines",
+          "before_engines",
+          "beforeengines3d"
+        ],
+        "bio": "How people did impossible things without machines. Step into the sandals of Roman engineers, Egyptian builders and Inca bridge-makers. A new 3D short daily.",
+        "hashtags": "#history + 1 topic tag"
+      },
+      "first_post": {
+        "folder": "first-posts/before-engines/aqueduct",
+        "video": "first-posts/before-engines/aqueduct/video.mp4",
+        "post_md": "first-posts/before-engines/aqueduct/post.md",
+        "post_json": "first-posts/before-engines/aqueduct/post.json",
+        "headline": "How the Romans carried a river 50 km without a pump",
+        "youtube": {
+          "title": "How the Romans carried a river 50 km without a pump",
+          "description": "No pumps and no engines, only gravity, and the whole 50 km channel can drop less than 20 metres.\nA water level, a winding route, the Pont du Gard, a sealed channel and a splitting basin. Then the twist: the water was slow on purpose.\n\nSources:\n- The Nîmes aqueduct runs about 50 km from the Fontaine d'Eure spring near Uzès to Nîmes, about 20 km apart in a straight line; the channel winds around the hills (Wikipedia, \"Pont du Gard\" and \"Nîmes aqueduct\"; UNESCO World Heritage List no. 344)\n- The whole channel falls only about 12.6 m (some sources say 17 m) between spring and city, so \"less than twenty metres\" (Wikipedia, \"Pont du Gard\"; A. T. Hodge, Roman Aqueducts and Water Supply)\n- The Pont du Gard descends just 2.5 cm over its 456 m length, a gradient of about 1 in 18,241 (Wikipedia, \"Pont du Gard\"; Structurae, \"Pont du Gard\"). The film labels it across the \"whole bridge\" and gives no length.\n- The bridge is 48.77 m high, three tiers of 6, 11 and 35 arches (the top tier had 47); some blocks weigh up to about 6 t; most of it was laid dry, without mortar; the blocks were raised with a winch worked by men walking inside a treadwheel (Wikipedia, \"Pont du Gard\"; pontdugard.fr, \"The monument\")\n- Built around AD 40–60 (Wikipedia, \"Pont du Gard\"; pontdugard.fr, \"40 centuries of history\")\n- The channel was lined with lime mortar mixed with crushed tile and pottery and covered with stone slabs (Wikipedia, \"Pont du Gard\")\n- Water took about 27 hours to travel from the spring to Nîmes (\"more than a day\") (Wikipedia, \"Pont du Gard\"; History Hit, \"The Pont du Gard: The Finest Example of a Roman Aqueduct\")\n- The castellum divisorium in Nîmes: a round basin about 5.5 m across from which 10 lead pipes carried water to different parts of the town (Wikipedia, \"Nîmes Castellum Divisorium\")\n- The aqueduct carried water for centuries, probably into the 6th century; the bridge still stands about 2,000 years after it was built (Wikipedia, \"Pont du Gard\"; UNESCO)\n- The chorobates, a levelling bench about 20 feet long with a water groove on top, is described by Vitruvius, De Architectura Book 8, ch. 5. Which levelling tools were used at Nîmes is not recorded; the film shows the tool Vitruvius describes.\n- The twist (a steeper channel spends the fall too soon and reaches Nîmes too low) is a worked illustration of the fixed total drop, not a recorded Roman experiment. The heights in the profile shots are not to scale.\n- Pinned comment: Henri Pitot's road bridge against the lower tier, 1743–1747 (pontdugard.fr, \"40 centuries of history\"; Structurae)\n\n#shorts #history #romans #engineering #pontdugard"
+        },
+        "tiktok": {
+          "caption": "Across the whole Pont du Gard, the water drops just 2.5 cm. That isn't a flaw, it's the trick 🏛️\n#history #ancientrome #romans #engineering #pontdugard #learnontiktok"
+        },
+        "instagram": {
+          "caption": "A spring 20 km from Nîmes, barely higher than the city. No pumps, no engines.\nSo the Romans levelled, wound, bridged and sealed a 50 km channel by hand.\nAcross the bridge, the water drops just 2.5 cm.\nWould you have made it steeper?\n\n#history #ancientrome #romans #engineering #archaeology #pontdugard #aqueduct #explained"
+        },
+        "x": {
+          "text": "Across the whole Pont du Gard, the water drops just 2.5 cm. No pumps, no engines: the Romans carried a river 50 km on gravity alone, and kept it slow on purpose. #history #romans"
+        },
+        "cover": {
+          "file": "first-posts/before-engines/aqueduct/cover.jpg",
+          "frame_seconds": 101.0,
+          "note": "Frame at 101 s (the Pont du Gard, stamp=0), title A river, 50 km|no pumps, kicker c. AD 50. Where a platform only lets you pick a frame: 101 s."
+        },
+        "pinned_comment": "In the 1740s an engineer named Henri Pitot built a road bridge against the lowest tier of the Pont du Gard (yes, the same Pitot whose tube measures an aeroplane's airspeed). People still walk across it today.\nWhich Roman fix surprised you most?"
+      }
+    }
+  ]
+}
