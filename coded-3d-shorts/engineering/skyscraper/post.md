@@ -21,9 +21,11 @@ Typhoon hits and the ball swings a full meter: lock it down, or let it swing?
 
 #engineering #skyscraper #architecture #taipei101 #physics #science #howitworks #explained
 
-## Bahasa Indonesia (alternatif)
-Di dalam Taipei 101 ada bola baja seberat 660 ton yang digantung dekat puncaknya. Tahun 2015 topan mengayunkannya sampai satu meter, dan justru itu tugasnya 🏙️
-#teknik #gedungpencakarlangit #taipei101 #fisika #faktaunik #edukasi
+## X
+Inside Taipei 101 hangs a 660-tonne steel ball. In 2015 a typhoon swung it a full metre, and that's exactly its job. Here are the five fixes that keep a supertall tower standing. #engineering #taipei101
+
+## Cover
+Frame at 41 s (the damper ball), title `Why towers|are built|to *sway*`. Where a platform only lets you pick a frame: 41 s.
 
 ## Pinned comment
 You can actually go and see this ball: it hangs between the 87th and 92nd floors of Taipei 101, open to visitors,

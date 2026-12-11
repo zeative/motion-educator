@@ -720,7 +720,7 @@ export function buildTimeline({ scene, camera, sets, puffs, core, opts }) {
     }
 
     // the date tablet (the channel's clock), the captions, then the ink over everything
-    drawStamp(g, t >= T.loop ? STAMP0 : STAMP, t >= T.loop ? 0 : t);
+    if (opts.stamp !== false) drawStamp(g, t >= T.loop ? STAMP0 : STAMP, t >= T.loop ? 0 : t);
     if (opts.captions) drawCaption(g, VO, t, T.loop);
     for (const [c, seed] of [[T.wipe1, 3], [T.wipe2, 7], [T.loop, 11]]) drawWipe(g, (t - (c - T.WIPE / 2)) / T.WIPE, seed);
   }

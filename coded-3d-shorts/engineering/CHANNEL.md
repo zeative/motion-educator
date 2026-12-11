@@ -28,8 +28,11 @@ Devices that belong to this channel only: "So you add …", "That's the …", gr
 - YouTube: `#shorts #engineering` + 2–3 of `#howitworks #science #architecture` + 1 topic tag.
 - TikTok: `#engineering #howitworks #science #learnontiktok` + 1–2 topic tags.
 - Reels: `#engineering #howitworks #science #explained #architecture #physics` + 1–2 topic tags.
-- Indonesian: `#teknik #faktaunik #edukasi #sains` + 1–2 topic tags.
+- X: `#engineering` + 1 topic tag, inside one or two sentences (≤ 280 characters).
 
-## Avatar
+## Brand
 
-`avatar.png`: the tower with its gold damper ball, from the skyscraper film.
+Handle @loadbearing3d, profile texts, cover rules and the upload routine: `../BRAND.md`. Files in `brand/`:
+`logo.png` / `logo.svg` (the gold I-beam under a red load arrow), `banner-youtube.png`, `header-x.png`.
+Cover titles: Poppins 900 capitals, white with the charcoal outline, the highlight word in gold.
+`avatar.png` (the tower's damper ball, cropped from the film) is the older alternative profile picture.

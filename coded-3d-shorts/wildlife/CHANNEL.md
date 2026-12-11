@@ -114,7 +114,7 @@ en-US-AvaMultilingualNeural, rate +22% for the camel (`vo/rate.txt`; `python3 vo
 - **YouTube:** `#shorts #animals #wildlife #science` + 1 topic tag (`#camel`).
 - **TikTok:** `#animals #wildlife #nature #learnontiktok` + 1–2 topic tags (`#camel #desert`).
 - **Reels:** `#animals #wildlife #nature #science #explained #biology` + 1–2 topic tags.
-- **Indonesian:** `#hewan #faktaunik #edukasi #alam` + 1–2 topic tags (`#unta #gurun`).
+- **X:** `#animals` + 1 topic tag (`#camel`), inside one or two sentences (≤ 280 characters).
 - **Pinned comment:** one extra true fact that did not fit, then a question ("Which camel fact surprised you most?").
 
 ## Reference files (`camel/`)
@@ -142,7 +142,12 @@ en-US-AvaMultilingualNeural, rate +22% for the camel (`vo/rate.txt`; `python3 vo
 - `main.js`: the camel, world, puffs and timeline; `shared.uTime`; `FILM.ids`.
 - `make-audio.js`: rewind, thunder, rain, zap and groan removed; the Wild Inside synths added (above).
 
-## Avatar
+## Brand
+
+Handle @wildinside3d, profile texts, cover rules and the upload routine: `../BRAND.md`. Files in `brand/`:
+`logo.png` / `logo.svg` (a paw split by the scan line, skin | X-ray), `banner-youtube.png`, `header-x.png`.
+Cover titles: Poppins 900 capitals, cream with the brown outline, the highlight word in teal; pick a frame with a
+calm top third (the dark X-ray wash is ideal).
 
 `avatar.png` (800×800, safe in a circle): the camel in profile, its back half in X-ray with the glowing fat in the
-hump, on the warm sky.
+hump, on the warm sky. The older alternative profile picture.

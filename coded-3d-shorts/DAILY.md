@@ -54,9 +54,13 @@ If the render fails, fix the cause and resume (finished chunks are kept).
 
 ## 5. Deliverables
 
-- `<slug>/post.md`: the format in `STYLE.md` §10 with the channel's hashtag sets, captions in English plus the
-  Indonesian alternative, every number in "Facts and sources" with its source.
-- `<slug>/cover.jpg`: 1080×1920, captions and tags off, the most striking frame (the command in `STYLE.md` §10).
+- `<slug>/post.md`: the format in `STYLE.md` §10 with the channel's hashtag sets, captions in English only (the
+  channels are international: YouTube, TikTok, Instagram, X), every number in "Facts and sources" with its source.
+- `<slug>/cover.jpg`: the channel-style cover made with `brand/tools/cover.mjs` (the commands in `STYLE.md` §10,
+  the rules in `BRAND.md`): a clean frame where the subject is big and the top third is calm, and a 2–6 word title.
+- If `out/<slug>.mp4` is over 100 MB (paper grain costs bitrate), re-encode it for phone uploads:
+  `ffmpeg -i out/<slug>.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a copy -movflags +faststart out/<slug>_s.mp4`,
+  check a frame, then replace the original with it.
 - `<slug>/README.md`: like the reference film's.
 - The channel's `TOPICS.md`: tick the topic in the backlog and add the row to Finished (number, date in
   Asia/Jakarta, folder, title).
@@ -81,7 +85,7 @@ EOF
   again (retry network errors with a pause).
 - Send the owner `out/<slug>.mp4`, `cover.jpg` and `post.md` (SendUserFile, status proactive).
 - End with a short message in Indonesian: the channel, the title, why this topic, the length, the TikTok caption and
-  the Indonesian caption ready to paste, and anything they should know (a fact that was reshaped, a topic skipped).
+  the X post ready to paste, and anything they should know (a fact that was reshaped, a topic skipped).
 
 If something blocks the film (a render that will not finish, facts that do not hold), say exactly what and stop.
 Never send a broken film.

@@ -8,12 +8,12 @@ same era or place in a row (two Roman films, two medieval films).
 
 | # | Date | Folder | Title |
 | --- | --- | --- | --- |
+| 1 | 2026-12-11 | `aqueduct/` | How the Romans carried a river 50 km without a pump (pilot) |
 
 ## Backlog
 
 Each line: title · who and when (the POV) · the constraints and solutions · the twist (instinct → truth) · the rule.
 
-- [ ] **How the Romans carried a river 50 km without a pump** · pilot film, in progress (`aqueduct/`)
 - [ ] **How a medieval castle survives a siege** · a castle builder, 13th century · walls, moat, towers,
   gatehouse, well · the attackers go quiet; instinct: they gave up → they are tunnelling; bowls of water on the
   floor ripple and betray the diggers · "The quiet is the attack." (check facts)

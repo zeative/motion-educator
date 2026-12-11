@@ -21,9 +21,11 @@ Would you have made it steeper?
 
 #history #ancientrome #romans #engineering #archaeology #pontdugard #aqueduct #explained
 
-## Bahasa Indonesia (alternatif)
-Di sepanjang Pont du Gard, air cuma turun 2,5 cm. Itu bukan kesalahan, justru itu triknya. Bangsa Romawi mengalirkan air 50 km ke kota Nîmes tanpa pompa, cuma pakai gravitasi 🏛️
-#sejarah #romawikuno #teknik #pontdugard #faktaunik #edukasi
+## X
+Across the whole Pont du Gard, the water drops just 2.5 cm. No pumps, no engines: the Romans carried a river 50 km on gravity alone, and kept it slow on purpose. #history #romans
+
+## Cover
+Frame at 101 s (the Pont du Gard, `stamp=0`), title `A river, 50 km|*no pumps*`, kicker `c. AD 50`. Where a platform only lets you pick a frame: 101 s.
 
 ## Pinned comment
 In the 1740s an engineer named Henri Pitot built a road bridge against the lowest tier of the Pont du Gard (yes,

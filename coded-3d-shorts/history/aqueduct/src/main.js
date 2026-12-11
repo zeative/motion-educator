@@ -10,6 +10,7 @@ const params = new URLSearchParams(location.search);
 const opts = {
   captions: params.get("captions") !== "0",
   tags: params.get("tags") !== "0",
+  stamp: params.get("stamp") !== "0", // stamp=0 hides the date tablet (clean cover frames)
   ss: Number(params.get("ss") || 2),
 };
 

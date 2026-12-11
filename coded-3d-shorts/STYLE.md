@@ -137,11 +137,19 @@ Look for, and fix before rendering:
 | --- | --- |
 | `out/<slug>.mp4` | the film (not in git: too big) |
 | `<slug>/post.md` | title, captions and hashtags, ready to paste (format below) |
-| `<slug>/cover.jpg` | a 1080×1920 cover frame, captions and tags off, the most striking moment |
+| `<slug>/cover.jpg` | the 1080×1920 cover / thumbnail in the channel's style (badge + 1–3 line title on a clean frame; `BRAND.md`) |
 | `<slug>/README.md` | the film in one line, build, check, files, **the facts it teaches** (each one checked) |
 
-Cover: `node tools/snap.js <t> --query "captions=0&tags=0" --out out/cover`, then
-`ffmpeg -i out/cover/<t>.png -q:v 3 cover.jpg`.
+Cover: render a clean frame, then set the title on it with the brand tool (rules in `BRAND.md`, "Covers and
+thumbnails"):
+
+```bash
+node tools/snap.js <t> --query "captions=0&tags=0" --out out/cover   # Before Engines: add &stamp=0
+node ../../brand/tools/cover.mjs --channel <folder> --frame out/cover/<t>.png --title "Line|line *hi*" \
+  --out cover.jpg --check out/cover-check.png
+```
+
+Look at `out/cover-check.png` (the cover, its 3:4 grid crop, a square crop) before you send it.
 
 `post.md` format (hashtag sets from the channel's `CHANNEL.md`):
 
@@ -158,8 +166,11 @@ Description: <2–3 lines> + 3–5 hashtags, always #shorts
 ## Instagram Reels
 <2–4 short lines, a question to the viewer at the end> + 5–8 hashtags
 
-## Bahasa Indonesia (alternatif)
-<the TikTok caption, in natural Indonesian>
+## X
+<the TikTok hook in one or two sentences, ≤ 280 characters with 1–2 hashtags>
+
+## Cover
+<frame time and the cover title; the frame to pick where a platform takes no image>
 
 ## Pinned comment
 <one extra fact that did not fit, as a question or a fun aside>

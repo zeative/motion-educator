@@ -124,7 +124,7 @@ narrator; one request per sentence, cached in `vo/cache`.
   line is the twist's number ("…drops just 2.5 cm…").
 - **Reels:** `#history #engineering #archaeology #explained` + 3–4 topic tags (`#ancientrome #romans #pontdugard
   #aqueduct`); end on the twist as a question ("Would you have made it steeper?").
-- **Indonesian:** `#sejarah #teknik #faktaunik #edukasi` + 1–2 topic tags (`#romawikuno #pontdugard`).
+- **X:** `#history` + 1 topic tag (`#romans`), inside one or two sentences (≤ 280 characters).
 - **Pinned comment:** one extra true fact about the place that did not fit, then "Which <Roman> fix surprised you
   most?".
 - **Facts and sources:** besides the sources, say plainly what is not recorded (which tool was used where) and
@@ -163,7 +163,18 @@ narrator; one request per sentence, cached in `vo/cache`.
 - `package.json` / `index.html`: `@fontsource/playfair-display` and `@fontsource/cinzel`.
 - `render.js`: output `out/aqueduct.mp4`; render with `--workers 2` when another render shares the machine.
 
-## Avatar
+## Brand
+
+Handle @beforeengines, profile texts, cover rules and the upload routine: `../BRAND.md`. Files in `brand/`:
+`logo.png` / `logo.svg` (an aqueduct arch with a red keystone), `banner-youtube.png`, `header-x.png`.
+Cover: the title on a limestone tablet in Cinzel 900 capitals, ink with the highlight word in red, and the date as a
+kicker (`--kicker "c. AD 50"`). Render the cover frame with `stamp=0` (the page hides the date tablet) so the
+cover's own tablet is the only one: `node tools/snap.js <t> --query "captions=0&tags=0&stamp=0" --out out/cover`.
+
+**File size:** the paper grain costs bitrate (the aqueduct came out at 182 MB at CRF 16). Re-encode at CRF 22 for
+phone uploads (69 MB, no visible change); the command is in `DAILY.md` §5.
+
+## Avatar (older alternative)
 
 `avatar.png` (800×800, safe in a circle): the Pont du Gard's three tiers of arches over the green river, from the
 film's bridge set at t = 101 s, on parchment with no vignette. Rebuild with `node tools/avatar.js --out
