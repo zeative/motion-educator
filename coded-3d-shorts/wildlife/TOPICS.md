@@ -9,12 +9,12 @@ same habitat in a row (two deserts, two polar films).
 | # | Date | Folder | Title |
 | --- | --- | --- | --- |
 | 0 | 2026-12-11 | `hermit-crab/` | The perfect home for a hermit crab (made before the channel existed: Load Bearing's look and format; upload as a bonus or keep it back) |
+| 1 | 2026-12-11 | `camel/` | How a camel survives the desert (pilot) |
 
 ## Backlog
 
 Each line: title · the world · the adaptations · the twist (instinct → truth) · the rule.
 
-- [ ] **How a camel survives the desert** · pilot film, in progress (`camel/`)
 - [ ] **How a penguin survives the Antarctic winter** · an ice shelf in the dark · feathers, fat, huddle,
   counter-current blood, the egg on its feet · the huddle never stops shuffling; instinct: let the warmest stay in
   the centre → the slow rotation gives everyone turns in the middle · "Everybody gets a turn."

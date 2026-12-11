@@ -662,16 +662,17 @@ export function buildTimeline({ scene, camera, world, camel, puffs, core, opts }
       drawTick(g, FW / 2 + 260, 1000, st, C.exactly, CUT(35) - 0.1);
     }
 
-    // name tags: typed on in teal, above what they name
+    // name tags: typed on in teal, above what they name; each stays up until the cut (about a second, as in the
+    // skyscraper), even after the X-ray has scanned out
     if (opts.tags) {
       const tag = (text, p, t0, t1, ping = true) => {
         if (st < t0 - 0.05 || st > t1) return;
         if (ping) drawPing(g, p.x, p.y, st, t0, t1 - 0.05);
         drawTag(g, text, p.x, clamp(p.y - 170, 250, 900), TEAL, st, t0, t1);
       };
-      tag("sand shields", HW(0.12, 0.07, 0.08), C.shieldsTag - 0.12, CUT(9) - 0.5);
-      tag("mouth papillae", HW(0.04, -0.07, 0.22), C.papTag - 0.12, CUT(14) - 0.5);
-      tag("fat store", P(camel.humpWorld()), C.fatTag - 0.12, CUT(20) - 0.45);
+      tag("sand shields", HW(0.12, 0.07, 0.08), C.shieldsTag - 0.12, CUT(9) - 0.05);
+      tag("mouth papillae", HW(0.04, -0.07, 0.22), C.papTag - 0.12, CUT(14) - 0.05);
+      tag("fat store", P(camel.humpWorld()), C.fatTag - 0.12, CUT(20) - 0.05);
       tag("oval blood cells", P(camel.neckWorld(0.5).add(V(0, 0, 0.1))), C.bloodTag - 0.12, CUT(26) - 0.05);
     }
 
