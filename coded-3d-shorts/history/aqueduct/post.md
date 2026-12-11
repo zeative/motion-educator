@@ -19,7 +19,7 @@ So the Romans levelled, wound, bridged and sealed a 50 km channel by hand.
 Across the bridge, the water drops just 2.5 cm.
 Would you have made it steeper?
 
-#history #ancientrome #romans #engineering #archaeology #pontdugard #aqueduct #explained
+#history #ancientrome #engineering #pontdugard #aqueduct
 
 ## X
 Across the whole Pont du Gard, the water drops just 2.5 cm. No pumps, no engines: the Romans carried a river 50 km on gravity alone, and kept it slow on purpose. #history #romans

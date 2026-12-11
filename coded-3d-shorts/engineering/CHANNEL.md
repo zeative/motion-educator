@@ -27,7 +27,8 @@ Devices that belong to this channel only: "So you add …", "That's the …", gr
 - YouTube title: the rule or the twist as a curiosity line, ≤ 70 chars ("Why the tallest towers are built to sway").
 - YouTube: `#shorts #engineering` + 2–3 of `#howitworks #science #architecture` + 1 topic tag.
 - TikTok: `#engineering #howitworks #science #learnontiktok` + 1–2 topic tags.
-- Reels: `#engineering #howitworks #science #explained #architecture #physics` + 1–2 topic tags.
+- Reels (Instagram allows 5 hashtags at most): `#engineering` + 1–2 of `#architecture #physics #howitworks` + 2 topic
+  tags.
 - X: `#engineering` + 1 topic tag, inside one or two sentences (≤ 280 characters).
 
 ## Brand

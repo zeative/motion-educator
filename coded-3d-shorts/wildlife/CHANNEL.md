@@ -113,7 +113,8 @@ en-US-AvaMultilingualNeural, rate +22% for the camel (`vo/rate.txt`; `python3 vo
   ("Why a camel lets its body run hot").
 - **YouTube:** `#shorts #animals #wildlife #science` + 1 topic tag (`#camel`).
 - **TikTok:** `#animals #wildlife #nature #learnontiktok` + 1–2 topic tags (`#camel #desert`).
-- **Reels:** `#animals #wildlife #nature #science #explained #biology` + 1–2 topic tags.
+- **Reels:** 5 hashtags at most (Instagram's cap): `#animals #wildlife` + 1 of `#biology #nature #science` + 2 topic
+  tags (`#camel #desert`).
 - **X:** `#animals` + 1 topic tag (`#camel`), inside one or two sentences (≤ 280 characters).
 - **Pinned comment:** one extra true fact that did not fit, then a question ("Which camel fact surprised you most?").
 

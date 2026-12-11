@@ -14,7 +14,7 @@ We X-rayed a camel.
 The hump isn't water. The blood cells are oval.
 And by afternoon it's running a 41 °C "fever" on purpose.
 Which one did you already know?
-#animals #wildlife #nature #science #explained #biology #camel #desert
+#animals #wildlife #biology #camel #desert
 
 ## X
 A camel's body heats up to 41 °C and it doesn't sweat. It isn't a fever: it's how it saves 5 litres of water a day. We X-rayed one to see the whole trick. #animals #camel

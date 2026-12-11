@@ -122,7 +122,7 @@ narrator; one request per sentence, cached in `vo/cache`.
 - **YouTube:** `#shorts #history #engineering` + 2 topic tags (`#romans #pontdugard`).
 - **TikTok:** `#history #engineering #learnontiktok` + 2–3 topic tags (`#ancientrome #romans #pontdugard`); the hook
   line is the twist's number ("…drops just 2.5 cm…").
-- **Reels:** `#history #engineering #archaeology #explained` + 3–4 topic tags (`#ancientrome #romans #pontdugard
+- **Reels:** 5 hashtags at most (Instagram's cap): `#history #engineering` + 3 topic tags (`#ancientrome #pontdugard
   #aqueduct`); end on the twist as a question ("Would you have made it steeper?").
 - **X:** `#history` + 1 topic tag (`#romans`), inside one or two sentences (≤ 280 characters).
 - **Pinned comment:** one extra true fact about the place that did not fit, then "Which <Roman> fix surprised you

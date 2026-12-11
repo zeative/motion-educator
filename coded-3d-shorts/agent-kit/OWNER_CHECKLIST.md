@@ -9,8 +9,10 @@ di `REPORT.md`. Bagian yang harus dikerjakan manusia tetap kamu yang pegang. Age
 
 YouTube/Google, TikTok, Instagram, dan X melarang pembuatan akun otomatis dan bypass CAPTCHA/verifikasi. Akun yang
 kedeteksi didaftarkan bot bisa langsung kena banned, dan semua postingannya ikut hilang. Jadi di brief, agent cuma
-boleh menyiapkan dan mengisi form. Yang ini harus kamu sendiri:
+kasih nilai yang harus diisi (nama, handle). Yang ini harus kamu sendiri:
 
+- **isi dan kirim form daftar** di keempat platform, termasuk tombol "Create channel" di YouTube (klik itu sama
+  dengan setuju syarat layanan);
 - ketik password dan login;
 - kode OTP (SMS/email), CAPTCHA, verifikasi nomor HP;
 - tanggal lahir (pakai yang asli, minimal 18 tahun);
@@ -18,9 +20,21 @@ boleh menyiapkan dan mengisi form. Yang ini harus kamu sendiri:
 - pasang 2FA (authenticator);
 - apa pun yang menyangkut bayar atau dokumen identitas.
 
-Semua ini cuma sekali di awal. Setelah login tersimpan di browser agent, upload harian jalan sendiri.
+Semua ini cuma sekali di awal. Setelah login tersimpan di browser agent, upload harian jalan sendiri, **kecuali
+di X** (lihat bagian 2).
 
-## 2. Yang perlu kamu siapkan sebelum mulai
+## 2. Risiko yang perlu kamu tahu (terutama X)
+
+- **X** secara tegas melarang otomasi lewat skrip di website-nya (di luar API resmi), dengan ancaman suspend
+  permanen. Makanya di brief, untuk X, agent cuma menyiapkan semuanya (teks ditempel, video ter-attach) lalu
+  berhenti. **Kamu yang pencet tombol Post/Save terakhir di X.** Cuma beberapa detik per posting.
+- **YouTube, TikTok, Instagram:** syarat layanan mereka juga membatasi akses otomatis. Agent browser yang kamu
+  awasi, dengan ritme manusia, itu area abu-abu. Risikonya lebih kecil, tapi tetap ada.
+- Kalau mau paling aman, bilang ke agent **"confirm before posting"**. Dia akan berhenti sebelum tombol Post/Publish
+  terakhir di semua platform, dan kamu yang pencet.
+- Jalur yang benar-benar aman untuk jangka panjang adalah API resmi (bagian 8).
+
+## 3. Yang perlu kamu siapkan sebelum mulai
 
 **Pilih rencana akun Google (untuk YouTube):**
 
@@ -45,7 +59,7 @@ Semua ini cuma sekali di awal. Setelah login tersimpan di browser agent, upload 
 - **Browser agent:** kalau bisa, satu profil browser per channel (biar sesi nggak campur). Kalau nggak bisa, agent
   pakai fitur "switch account" tiap platform. Dia wajib cek @handle sebelum setiap posting.
 
-## 3. Cara pakai kit
+## 4. Cara pakai kit
 
 1. Download `agent-kit.zip` (aset, brief, teks) dan `agent-kit-videos.zip` (3 video pertama).
 2. Upload dua-duanya ke agent.
@@ -59,7 +73,8 @@ me exactly what to do and where. Never write passwords or codes anywhere. Keep R
 short summary with links at the end of each phase.
 ```
 
-4. Sambil kamu baca, kerjakan tiap `OWNER: ...` yang dia minta, lalu bilang "done".
+4. Sambil kamu baca, kerjakan tiap `OWNER: ...` yang dia minta (daftar akun, kode, tombol Post di X), lalu bilang
+   "done".
 5. Di akhir, minta `REPORT.md`. Isinya semua link profil dan postingan, plus daftar `OWNER TODO` (misalnya pin
    komentar lewat app kalau versi web nggak ada tombolnya, atau switch Instagram ke Creator di app).
 
@@ -71,7 +86,7 @@ Urutan kerjanya:
 - **D.** 3 video pertama.
 - **E.** Rutinitas harian.
 
-## 4. Harian
+## 5. Harian
 
 Tiap selesai bikin film, aku kirim satu file `post-<tanggal>-<channel>.zip`. Isinya video, cover, `post.md`, dan
 `post.json` (semua teks siap tempel). Lempar zip itu ke agent dengan prompt ini:
@@ -92,18 +107,19 @@ Jam posting (WIB):
 Itu jam malam di Amerika, target utama penonton. Kalau mau langsung posting, bilang saja "post now". Agent tetap
 kasih jeda 10 menit antar posting di platform yang sama.
 
-## 5. Kalau agent lapor masalah
+## 6. Kalau agent lapor masalah
 
 | Laporan | Artinya / yang kamu lakukan |
 | --- | --- |
-| `OWNER: sign in ...` | Login sendiri di browser agent. |
+| `OWNER: sign up ...` / `sign in ...` | Isi form daftar atau login sendiri di browser agent. |
+| `OWNER: press Post` | Di X: cek sekilas teks dan videonya, lalu pencet Post. |
 | Handle sudah dipakai | Agent otomatis pakai cadangan (`loadbearing.3d`, `loadbearing_3d`, ...) dan mencatatnya. |
 | Thumbnail YouTube nggak bisa diupload | Channel belum verifikasi HP: buka youtube.com/verify. |
 | "Unusual activity" / diblokir sementara | Agent berhenti. Jangan dipaksa. Tunggu 24 jam, login sendiri dari HP, baru lanjut. |
 | Copyright claim / peringatan guideline | Agent berhenti. Kabari aku, kita cek bareng. |
 | Teks kepotong / `NOT FOUND` | Platform ganti menu. Cek manual sekali, atau suruh agent cari setting yang sama. |
 
-## 6. Label AI dan audiens
+## 7. Label AI dan audiens
 
 Pilihan ini sudah ada di brief:
 
@@ -113,7 +129,7 @@ Pilihan ini sudah ada di brief:
 - **Label AI: On** di TikTok dan Instagram, karena narasinya suara TTS sintetis. TikTok bilang label ini nggak
   mengurangi distribusi. Lebih aman jujur daripada kena label otomatis atau ditegur belakangan.
 
-## 7. Jangka panjang
+## 8. Jangka panjang
 
 Agent browser cocok untuk setup awal dan posting harian yang kamu awasi. Kalau nanti mau full otomatis tanpa
 browser, jalurnya API resmi: YouTube Data API, Instagram Graph API, TikTok Content Posting API, dan X API. Lebih

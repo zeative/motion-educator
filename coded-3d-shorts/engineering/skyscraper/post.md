@@ -19,7 +19,7 @@ Every one of them can beat a tower, and every one has a fix.
 The last fix is a 660-tonne ball that swings against the sway.
 Typhoon hits and the ball swings a full meter: lock it down, or let it swing?
 
-#engineering #skyscraper #architecture #taipei101 #physics #science #howitworks #explained
+#engineering #skyscraper #architecture #taipei101 #physics
 
 ## X
 Inside Taipei 101 hangs a 660-tonne steel ball. In 2015 a typhoon swung it a full metre, and that's exactly its job. Here are the five fixes that keep a supertall tower standing. #engineering #taipei101

@@ -68,10 +68,11 @@
         "hashtags": "#engineering + 1 topic tag"
       },
       "first_post": {
-        "folder": "first-posts/load-bearing/skyscraper",
+        "channel": "load-bearing",
+        "channel_name": "Load Bearing",
+        "film": "skyscraper",
+        "post_slot_wib": "07:00",
         "video": "first-posts/load-bearing/skyscraper/video.mp4",
-        "post_md": "first-posts/load-bearing/skyscraper/post.md",
-        "post_json": "first-posts/load-bearing/skyscraper/post.json",
         "headline": "How a skyscraper survives",
         "youtube": {
           "title": "Why the tallest towers are built to sway",
@@ -81,7 +82,7 @@
           "caption": "There's a 660-tonne steel ball hanging inside Taipei 101. In 2015 a typhoon swung it a full meter, and that's exactly its job 🏙️\n#engineering #skyscraper #taipei101 #physics #howitworks #learnontiktok"
         },
         "instagram": {
-          "caption": "Soft ground. Typhoon winds. Lightning. Dry taps on the 100th floor.\nEvery one of them can beat a tower, and every one has a fix.\nThe last fix is a 660-tonne ball that swings against the sway.\nTyphoon hits and the ball swings a full meter: lock it down, or let it swing?\n\n#engineering #skyscraper #architecture #taipei101 #physics #science #howitworks #explained"
+          "caption": "Soft ground. Typhoon winds. Lightning. Dry taps on the 100th floor.\nEvery one of them can beat a tower, and every one has a fix.\nThe last fix is a 660-tonne ball that swings against the sway.\nTyphoon hits and the ball swings a full meter: lock it down, or let it swing?\n\n#engineering #skyscraper #architecture #taipei101 #physics"
         },
         "x": {
           "text": "Inside Taipei 101 hangs a 660-tonne steel ball. In 2015 a typhoon swung it a full metre, and that's exactly its job. Here are the five fixes that keep a supertall tower standing. #engineering #taipei101"
@@ -91,7 +92,10 @@
           "frame_seconds": 41.0,
           "note": "Frame at 41 s (the damper ball), title Why towers|are built|to sway. Where a platform only lets you pick a frame: 41 s."
         },
-        "pinned_comment": "You can actually go and see this ball: it hangs between the 87th and 92nd floors of Taipei 101, open to visitors, and it even has its own cartoon mascots, the \"Damper Babies\". Which of the five fixes surprised you most?"
+        "pinned_comment": "You can actually go and see this ball: it hangs between the 87th and 92nd floors of Taipei 101, open to visitors, and it even has its own cartoon mascots, the \"Damper Babies\". Which of the five fixes surprised you most?",
+        "folder": "first-posts/load-bearing/skyscraper",
+        "post_md": "first-posts/load-bearing/skyscraper/post.md",
+        "post_json": "first-posts/load-bearing/skyscraper/post.json"
       }
     },
     {
@@ -153,10 +157,11 @@
         "hashtags": "#animals + 1 topic tag"
       },
       "first_post": {
-        "folder": "first-posts/wild-inside/camel",
+        "channel": "wild-inside",
+        "channel_name": "Wild Inside",
+        "film": "camel",
+        "post_slot_wib": "07:30",
         "video": "first-posts/wild-inside/camel/video.mp4",
-        "post_md": "first-posts/wild-inside/camel/post.md",
-        "post_json": "first-posts/wild-inside/camel/post.json",
         "headline": "How a camel survives the desert",
         "youtube": {
           "title": "Why a camel lets its body run hot",
@@ -166,7 +171,7 @@
           "caption": "Its body hits 41 °C and it doesn't sweat. That's not a fever: it's how it saves 5 litres of water a day.\n#animals #wildlife #nature #learnontiktok #camel #desert"
         },
         "instagram": {
-          "caption": "We X-rayed a camel.\nThe hump isn't water. The blood cells are oval.\nAnd by afternoon it's running a 41 °C \"fever\" on purpose.\nWhich one did you already know?\n#animals #wildlife #nature #science #explained #biology #camel #desert"
+          "caption": "We X-rayed a camel.\nThe hump isn't water. The blood cells are oval.\nAnd by afternoon it's running a 41 °C \"fever\" on purpose.\nWhich one did you already know?\n#animals #wildlife #biology #camel #desert"
         },
         "x": {
           "text": "A camel's body heats up to 41 °C and it doesn't sweat. It isn't a fever: it's how it saves 5 litres of water a day. We X-rayed one to see the whole trick. #animals #camel"
@@ -176,7 +181,10 @@
           "frame_seconds": 92.0,
           "note": "Frame at 92 s (the X-rayed camel with its heat core), title Why camels|run hot. Where a platform only lets you pick a frame: 92 s."
         },
-        "pinned_comment": "Bonus fact: as a thirsty camel drinks, its oval red blood cells can swell to about 240 % of their size without bursting. Most animals' cells would pop. Which camel fact surprised you most?"
+        "pinned_comment": "Bonus fact: as a thirsty camel drinks, its oval red blood cells can swell to about 240 % of their size without bursting. Most animals' cells would pop. Which camel fact surprised you most?",
+        "folder": "first-posts/wild-inside/camel",
+        "post_md": "first-posts/wild-inside/camel/post.md",
+        "post_json": "first-posts/wild-inside/camel/post.json"
       }
     },
     {
@@ -238,10 +246,11 @@
         "hashtags": "#history + 1 topic tag"
       },
       "first_post": {
-        "folder": "first-posts/before-engines/aqueduct",
+        "channel": "before-engines",
+        "channel_name": "Before Engines",
+        "film": "aqueduct",
+        "post_slot_wib": "08:00",
         "video": "first-posts/before-engines/aqueduct/video.mp4",
-        "post_md": "first-posts/before-engines/aqueduct/post.md",
-        "post_json": "first-posts/before-engines/aqueduct/post.json",
         "headline": "How the Romans carried a river 50 km without a pump",
         "youtube": {
           "title": "How the Romans carried a river 50 km without a pump",
@@ -251,7 +260,7 @@
           "caption": "Across the whole Pont du Gard, the water drops just 2.5 cm. That isn't a flaw, it's the trick 🏛️\n#history #ancientrome #romans #engineering #pontdugard #learnontiktok"
         },
         "instagram": {
-          "caption": "A spring 20 km from Nîmes, barely higher than the city. No pumps, no engines.\nSo the Romans levelled, wound, bridged and sealed a 50 km channel by hand.\nAcross the bridge, the water drops just 2.5 cm.\nWould you have made it steeper?\n\n#history #ancientrome #romans #engineering #archaeology #pontdugard #aqueduct #explained"
+          "caption": "A spring 20 km from Nîmes, barely higher than the city. No pumps, no engines.\nSo the Romans levelled, wound, bridged and sealed a 50 km channel by hand.\nAcross the bridge, the water drops just 2.5 cm.\nWould you have made it steeper?\n\n#history #ancientrome #engineering #pontdugard #aqueduct"
         },
         "x": {
           "text": "Across the whole Pont du Gard, the water drops just 2.5 cm. No pumps, no engines: the Romans carried a river 50 km on gravity alone, and kept it slow on purpose. #history #romans"
@@ -261,7 +270,10 @@
           "frame_seconds": 101.0,
           "note": "Frame at 101 s (the Pont du Gard, stamp=0), title A river, 50 km|no pumps, kicker c. AD 50. Where a platform only lets you pick a frame: 101 s."
         },
-        "pinned_comment": "In the 1740s an engineer named Henri Pitot built a road bridge against the lowest tier of the Pont du Gard (yes, the same Pitot whose tube measures an aeroplane's airspeed). People still walk across it today.\nWhich Roman fix surprised you most?"
+        "pinned_comment": "In the 1740s an engineer named Henri Pitot built a road bridge against the lowest tier of the Pont du Gard (yes, the same Pitot whose tube measures an aeroplane's airspeed). People still walk across it today.\nWhich Roman fix surprised you most?",
+        "folder": "first-posts/before-engines/aqueduct",
+        "post_md": "first-posts/before-engines/aqueduct/post.md",
+        "post_json": "first-posts/before-engines/aqueduct/post.json"
       }
     }
   ]

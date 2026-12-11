@@ -164,7 +164,7 @@ Description: <2–3 lines> + 3–5 hashtags, always #shorts
 <hook line> <one line of payoff tease> + 4–6 hashtags
 
 ## Instagram Reels
-<2–4 short lines, a question to the viewer at the end> + 5–8 hashtags
+<2–4 short lines, a question to the viewer at the end> + at most 5 hashtags (Instagram's cap)
 
 ## X
 <the TikTok hook in one or two sentences, ≤ 280 characters with 1–2 hashtags>

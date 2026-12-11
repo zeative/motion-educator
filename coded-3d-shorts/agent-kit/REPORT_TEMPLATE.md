@@ -32,15 +32,18 @@ Status: `todo`, `created`, `profile done`, `linked`, `blocked: <why>`.
 
 Tick each when done: `x` done, `-` not available, `T` left for the owner.
 
-| Channel | YT banner | YT picture | YT description | YT keywords | YT not for kids | YT upload defaults | YT verified | TT photo | TT name+bio | IG photo | IG name+bio | IG creator | X header | X photo | X name+bio | Cross-links |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Load Bearing | | | | | | | | | | | | | | | | |
-| Wild Inside | | | | | | | | | | | | | | | | |
-| Before Engines | | | | | | | | | | | | | | | | |
+| Channel | YT banner | YT picture | YT description | YT keywords | YT not for kids | YT upload defaults | YT verified | TT photo | TT username | TT name+bio | TT public | IG photo | IG name+bio | IG creator | IG public | X header | X photo | X name+bio | X username | X privacy | Cross-links |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Load Bearing | | | | | | | | | | | | | | | | | | | | | |
+| Wild Inside | | | | | | | | | | | | | | | | | | | | | |
+| Before Engines | | | | | | | | | | | | | | | | | | | | | |
+
+`TT username`: write the date it was changed (TikTok allows one change every 30 days). `X privacy`: protected posts
+off and sensitive media off.
 
 ## Posts
 
-One line per post. Cover: `uploaded`, `frame N s` or `skipped (why)`. Pinned: `yes`, `self-reply` (X) or
+One line per post. Cover: `uploaded`, `frame N s` or `thumbnail pending` (YouTube, to add once verified). Pinned: `yes`, `self-reply` (X) or
 `owner TODO`.
 
 | Date (WIB) | Time | Channel | Film | Platform | Link | Cover | Pinned | Notes |

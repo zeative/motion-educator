@@ -97,13 +97,16 @@ def parse_post(film_dir):
     x = plain(unwrap(s["X"]))
     if len(x) > 280:
         die(f"{path}: X text is {len(x)} characters (max 280)")
+    ig = plain(unwrap(s["Instagram Reels"]))
+    if len(re.findall(r"#\w+", ig)) > 5:
+        die(f"{path}: Instagram caption has more than 5 hashtags (Instagram's cap)")
     if len(title) > 100:
         die(f"{path}: YouTube title is {len(title)} characters (max 100)")
     return {
         "headline": md.split("\n", 1)[0].lstrip("# ").strip(),
         "youtube": {"title": title, "description": full},
         "tiktok": {"caption": plain(unwrap(s["TikTok"]))},
-        "instagram": {"caption": plain(unwrap(s["Instagram Reels"]))},
+        "instagram": {"caption": ig},
         "x": {"text": x},
         "cover": {"file": "cover.jpg", "frame_seconds": float(fm.group(1)) if fm else None,
                   "note": plain(unwrap(cover))},
@@ -182,7 +185,8 @@ def build_kit():
     chans, videos = [], []
     for c in C:
         film_dir = os.path.join(ROOT, c["folder"], c["pilot"])
-        post = parse_post(film_dir)
+        post = {"channel": c["slug"], "channel_name": c["name"], "film": c["pilot"],
+                "post_slot_wib": c["post_slot_wib"], "video": "video.mp4", **parse_post(film_dir)}
         rel = f"first-posts/{c['slug']}/{c['pilot']}"
         dst = os.path.join(stage, rel)
         os.makedirs(dst)
@@ -195,8 +199,8 @@ def build_kit():
         if os.path.getsize(v) > 100e6:
             die(f"{v} is over 100 MB: re-encode it (DAILY.md §5) before packing")
         videos.append((v, f"{rel}/video.mp4"))
-        fp = {"folder": rel, "video": f"{rel}/video.mp4", "post_md": f"{rel}/post.md",
-              "post_json": f"{rel}/post.json", **post}
+        fp = {**post, "folder": rel, "video": f"{rel}/video.mp4", "post_md": f"{rel}/post.md",
+              "post_json": f"{rel}/post.json"}
         fp["cover"] = dict(post["cover"], file=f"{rel}/cover.jpg")
         chans.append(channel_json(c, fp))
         adst = os.path.join(stage, "assets", c["slug"])
