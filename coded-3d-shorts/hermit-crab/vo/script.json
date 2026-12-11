@@ -1,0 +1,93 @@
+{
+  "title": "The perfect home for a hermit crab",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "beats": [
+    {
+      "name": "hook",
+      "sentences": [
+        "A tank, some sand and a water dish.",
+        "Looks like enough for a hermit crab.",
+        "Until it climbs the corner and walks right out.",
+        "So you add a glass lid.",
+        "Glass, not mesh, so it also holds in the damp air its gills need.",
+        "That's the glass lid."
+      ]
+    },
+    {
+      "name": "heat",
+      "sentences": [
+        "That night, it hides in its shell and barely moves.",
+        "Hermit crabs are tropical, and cold air makes them sluggish.",
+        "So you add a heat mat.",
+        "A thermostat keeps the warm end around eighty degrees.",
+        "That's the heat mat."
+      ]
+    },
+    {
+      "name": "water",
+      "sentences": [
+        "Next morning, it keeps trying to climb into the tiny water dish.",
+        "Wild hermit crabs fill their shells with seawater to keep their gills wet.",
+        "So you add a deep salt water pool.",
+        "It dunks in, tops up its shell, and climbs out the ramp.",
+        "That's the salt water pool."
+      ]
+    },
+    {
+      "name": "shells",
+      "sentences": [
+        "A week later, its legs are spilling out of its shell.",
+        "Hermit crabs can't grow a shell; they borrow empty snail shells.",
+        "So you add spare shells, one size up.",
+        "It tests the opening with its claws, then slips into the new one.",
+        "Those are the spare shells."
+      ]
+    },
+    {
+      "name": "substrate",
+      "sentences": [
+        "Then it starts digging, but its shell still sticks out.",
+        "Hermit crabs bury themselves to molt, safe in the dark.",
+        "So you pour in deep substrate: sand mixed with coconut fiber.",
+        "Six inches deep, and damp, so the tunnels don't cave in.",
+        "That's the deep substrate."
+      ]
+    },
+    {
+      "name": "everything",
+      "sentences": [
+        "Now it has everything.",
+        "Except one thing."
+      ]
+    },
+    {
+      "name": "branch",
+      "sentences": [
+        "It keeps climbing the glass and falling on its back.",
+        "In the wild, these crabs climb trees to find food.",
+        "So you add a climbing branch.",
+        "Rough bark gives its legs grip, all the way up and back down.",
+        "That's the climbing branch."
+      ]
+    },
+    {
+      "name": "twist",
+      "sentences": [
+        "A month later, it digs down and vanishes.",
+        "Days pass, and it doesn't come back up.",
+        "Your first instinct: dig it up to check.",
+        "Rewind.",
+        "It's molting: shedding its old skin to grow a bigger one.",
+        "For weeks it's soft, and digging it up can kill it.",
+        "When it's done, it eats its old skin to get the calcium back."
+      ]
+    },
+    {
+      "name": "rule",
+      "sentences": [
+        "It's not gone. It's growing.",
+        "So if your crab ever vanishes under the sand, leave it alone."
+      ]
+    }
+  ]
+}

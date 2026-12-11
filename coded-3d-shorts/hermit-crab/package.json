@@ -1,0 +1,11 @@
+{
+  "name": "hermit-crab-short",
+  "private": true,
+  "type": "module",
+  "description": "A coded 3D Short: the perfect home for a hermit crab. Every frame drawn by code.",
+  "dependencies": {
+    "@fontsource/poppins": "^5.0.0",
+    "puppeteer-core": "^23.0.0",
+    "three": "0.160.0"
+  }
+}
