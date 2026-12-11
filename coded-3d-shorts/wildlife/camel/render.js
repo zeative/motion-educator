@@ -1,6 +1,6 @@
 // Render the film: headless browsers draw every frame with window.renderOut(t), ffmpeg encodes 2-second chunks,
 // then the chunks are joined and the sound (audio/mix.wav from make-audio.js) is laid under them.
-//   node render.js                         -> out/skyscraper.mp4
+//   node render.js                         -> out/camel.mp4
 //   options: --workers 4  --out FILE  --query "captions=0&tags=0"  --from SEC --to SEC (a part, no sound)  --fresh
 // Finished chunks are kept in out/chunks-<query>, so a stopped render picks up where it left off (--fresh starts over).
 import fs from "node:fs";
@@ -14,7 +14,7 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const query = opt("--query", "");
 const workers = +opt("--workers", 4);
 const FPS = 30, CHUNK = 2 * FPS;
-const outFile = path.resolve(ROOT, opt("--out", "out/skyscraper.mp4"));
+const outFile = path.resolve(ROOT, opt("--out", "out/camel.mp4"));
 const chunkDir = path.join(ROOT, "out", "chunks" + (query ? "-" + query.replace(/[^a-z0-9]+/gi, "_") : ""));
 if (args.includes("--fresh")) fs.rmSync(chunkDir, { recursive: true, force: true });
 fs.mkdirSync(chunkDir, { recursive: true });

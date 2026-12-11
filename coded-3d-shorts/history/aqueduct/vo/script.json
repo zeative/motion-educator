@@ -1,0 +1,86 @@
+{
+  "title": "How the Romans carried a river 50 km without a pump",
+  "voice": "en-GB-RyanNeural",
+  "beats": [
+    {
+      "name": "hook",
+      "sentences": [
+        "You're a Roman engineer, and it's the first century.",
+        "Your job: bring a spring twenty kilometres away to the city of Nîmes.",
+        "No pumps. No engines. Only gravity."
+      ]
+    },
+    {
+      "name": "level",
+      "sentences": [
+        "But the spring sits barely higher than the city.",
+        "The whole way, the water can drop less than twenty metres.",
+        "Get the slope wrong, and the water simply stops.",
+        "So you build a chorobates: a wooden bench twenty feet long, with a groove of water on top.",
+        "When the water lies flat in the groove, the bench is level, and you can measure every bit of fall.",
+        "That's the chorobates."
+      ]
+    },
+    {
+      "name": "route",
+      "sentences": [
+        "Then hills block the way, and water can't climb.",
+        "So you go around them: the channel hugs the hillsides, curve after curve, at almost the same height.",
+        "Twenty kilometres as the crow flies becomes fifty kilometres of channel.",
+        "That's the winding route."
+      ]
+    },
+    {
+      "name": "bridge",
+      "sentences": [
+        "Then the Gardon river cuts a valley almost fifty metres deep.",
+        "You can't afford to lose a single metre going down into it.",
+        "So you bridge it: three tiers of arches, with blocks of up to six tonnes.",
+        "Men walk inside giant wooden wheels to hoist the blocks, and most are laid without mortar.",
+        "That's the Pont du Gard."
+      ]
+    },
+    {
+      "name": "cover",
+      "sentences": [
+        "Fifty kilometres of open stone would leak, and fill with leaves and dirt.",
+        "So you seal it: a lining of lime and crushed pottery, and stone slabs on top.",
+        "That's the covered channel."
+      ]
+    },
+    {
+      "name": "done",
+      "sentences": [
+        "The water reaches Nîmes. Job done.",
+        "Not quite."
+      ]
+    },
+    {
+      "name": "castellum",
+      "sentences": [
+        "One channel pours into one spot, and the whole city is thirsty.",
+        "So you build a castellum: a round basin that splits the water into ten pipes, one for each part of town.",
+        "That's the castellum."
+      ]
+    },
+    {
+      "name": "twist",
+      "sentences": [
+        "But the water is slow: it takes more than a day to arrive.",
+        "Your first instinct: make the channel steeper, so it rushes in.",
+        "Spend your fall that fast, and it runs out before Nîmes.",
+        "The water arrives too low to flow into the city.",
+        "So the Romans did the opposite: across the whole bridge, the water drops just two and a half centimetres.",
+        "Fifty kilometres of slope you can't even see, and it carried water for centuries.",
+        "The Pont du Gard still stands, almost two thousand years later."
+      ]
+    },
+    {
+      "name": "rule",
+      "sentences": [
+        "No pumps. No engines.",
+        "Slow water goes the distance."
+      ]
+    }
+  ]
+}

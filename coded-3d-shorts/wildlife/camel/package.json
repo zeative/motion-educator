@@ -1,8 +1,8 @@
 {
-  "name": "skyscraper-short",
+  "name": "camel-short",
   "private": true,
   "type": "module",
-  "description": "A coded 3D Short: how a skyscraper survives. Every frame drawn by code.",
+  "description": "A coded 3D Short: how a camel survives the desert (Wild Inside). Every frame drawn by code.",
   "dependencies": {
     "@fontsource/poppins": "^5.0.0",
     "puppeteer-core": "^23.0.0",

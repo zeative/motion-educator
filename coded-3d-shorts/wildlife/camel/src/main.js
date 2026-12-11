@@ -1,9 +1,8 @@
 // The film: one canvas and window.renderOut(t), which draws second t as a pure function of t.
 import * as THREE from "three";
-import { createCore, W, H } from "./core.js";
+import { createCore, W, H, shared, idCounts } from "./core.js";
 import { buildWorld, COL } from "./world.js";
-import { buildTower } from "./tower.js";
-import { buildWeather } from "./weather.js";
+import { buildCamel } from "./camel.js";
 import { buildPuffs } from "./fx.js";
 import { buildTimeline } from "./timeline.js";
 
@@ -17,16 +16,16 @@ const opts = {
 const canvas = document.getElementById("out");
 const core = createCore(canvas, { ss: opts.ss, clear: COL.sky });
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(40, W / H, 1, 3000);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 3000);
 
 const world = buildWorld(scene);
-const tower = buildTower(scene);
-const weather = buildWeather(scene);
-const puffs = buildPuffs(scene, 150);
-const tl = buildTimeline({ scene, camera, world, tower, weather, puffs, core, opts });
+const camel = buildCamel(scene);
+const puffs = buildPuffs(scene, 170);
+const tl = buildTimeline({ scene, camera, world, camel, puffs, core, opts });
 
-window.FILM = { duration: window.VO.total, fps: 30, tl, scene, camera, world, tower };
+window.FILM = { duration: window.VO.total, fps: 30, tl, scene, camera, world, camel, core, shared, ids: idCounts() };
 window.renderOut = (t) => {
+  shared.uTime.value = tl.sceneTime(t);
   tl.apply(t);
   core.render(scene, camera, tl.post);
 };

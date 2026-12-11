@@ -60,7 +60,9 @@ export function buildPuffs(scene, n = 90) {
 }
 
 // ---------------- overlay ----------------
-const INK = "#1d1e22";
+const INK = "#3a2a1f";            // Wild Inside: warm dark brown, the same as the 3D ink
+export const CREAM = "#fff6e5";
+export const TEAL = "#5ce1e6";
 export const FONT = "Poppins";
 
 function outlined(g, text, x, y, size, fill, stroke = INK, lw = size * 0.2, weight = 800) {
@@ -74,7 +76,7 @@ function outlined(g, text, x, y, size, fill, stroke = INK, lw = size * 0.2, weig
   g.fillText(text, x, y);
 }
 
-// Captions: one to three words, lowercase, white with a dark outline, just below the middle.
+// Captions: one to three words, lowercase, cream with a brown outline, just below the middle.
 // Each word pops in as it is spoken.
 const WEAK = new Set(["a", "the", "to", "of", "and", "its", "in", "into", "with", "so", "it", "your", "an", "on", "for", "at", "is", "can", "but", "then", "by", "up", "as"]);
 export function captionGroups(sentence) {
@@ -127,7 +129,7 @@ export function drawCaption(g, VO, t, holdEnd) {
       g.save();
       g.translate(x + widths[i] / 2, y);
       g.scale(sc, sc);
-      outlined(g, w, -widths[i] / 2, 0, size, "#ffffff", INK, 16);
+      outlined(g, w, -widths[i] / 2, 0, size, CREAM, INK, 16);
       g.restore();
     }
     x += widths[i] + space;
@@ -181,11 +183,11 @@ export function drawBubble(g, hx, hy, picto, t, t0, t1) {
   for (let i = 0; i < 3; i++) {
     const u = (i + 1) / 4;
     const ts = backOut((t - t0 - i * 0.05) / 0.25);
-    circle(g, lerp(hx, bx, u * 0.9), lerp(hy - 30, by + 130, u * 0.9), (10 + i * 7) * ts, "#ffffff", INK, 5);
+    circle(g, lerp(hx, bx, u * 0.9), lerp(hy - 30, by + 130, u * 0.9), (10 + i * 7) * ts, CREAM, INK, 5);
   }
   g.translate(bx, by);
   g.scale(sc, sc);
-  circle(g, 0, 0, 140, "#ffffff", INK, 8);
+  circle(g, 0, 0, 140, CREAM, INK, 8);
   drawPicto(g, picto, t - t0);
   g.restore();
 }
@@ -194,41 +196,61 @@ function drawPicto(g, kind, u) {
   g.lineJoin = "round";
   g.lineCap = "round";
   const stroke = (lw = 6) => { g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); };
-  if (kind === "seasick") {
-    // a green face with spiral eyes and a wobbly mouth, on a tilting desk
-    const tilt = Math.sin(u * 5) * 0.12;
-    g.save(); g.rotate(tilt);
-    circle(g, 0, -6, 78, "#b5dc7d", INK, 7);
-    for (const ex of [-28, 28]) {
-      g.beginPath();
-      for (let a = 0; a < Math.PI * 4; a += 0.2) { const r = 2 + a * 2.2; g.lineTo(ex + Math.cos(a + u * 6) * r, -22 + Math.sin(a + u * 6) * r); }
-      stroke(5);
-    }
-    g.beginPath();
-    for (let i = 0; i <= 12; i++) { const x = -32 + i * (64 / 12); g.lineTo(x, 30 + Math.sin(i * 1.4 + u * 8) * 6); }
-    stroke(6);
+  if (kind === "tank") {
+    // the myth: a camel whose hump is a water tank with a tap
+    g.save();
+    g.translate(-6, 18);
+    for (const lx of [-46, -24, 26, 46]) { g.beginPath(); g.moveTo(lx, 30); g.lineTo(lx + (lx < 0 ? -4 : 4), 96); stroke(13); g.strokeStyle = "#c4834a"; g.lineWidth = 7; g.stroke(); }
+    g.beginPath(); g.ellipse(0, 22, 74, 36, 0, 0, Math.PI * 2); g.fillStyle = "#c4834a"; g.fill(); stroke(6);
+    g.beginPath(); g.moveTo(58, 10); g.quadraticCurveTo(70, -40, 88, -54); g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 15; g.strokeStyle = "#c4834a"; g.stroke();
+    g.beginPath(); g.ellipse(100, -58, 28, 18, 0.25, 0, Math.PI * 2); g.fillStyle = "#c4834a"; g.fill(); stroke(6);
+    // the tank
+    g.beginPath(); g.roundRect(-46, -74, 86, 70, 26); g.fillStyle = "#e9f7fb"; g.fill();
+    g.save(); g.clip();
+    g.beginPath(); g.moveTo(-50, -36);
+    for (let i = 0; i <= 12; i++) g.lineTo(-50 + i * 8, -40 + Math.sin(i * 1.1 + u * 7) * 4);
+    g.lineTo(46, 0); g.lineTo(-50, 0); g.closePath(); g.fillStyle = "#4fb4dc"; g.fill();
     g.restore();
+    g.beginPath(); g.roundRect(-46, -74, 86, 70, 26); stroke(6);
+    // the tap and a drip
+    g.beginPath(); g.moveTo(-46, -24); g.lineTo(-66, -24); g.lineTo(-66, -12); stroke(9);
+    const dy = ((u * 1.6) % 1) * 40;
+    g.beginPath(); g.arc(-66, -2 + dy, 6, 0, Math.PI * 2); g.fillStyle = "#4fb4dc"; g.fill(); stroke(3);
+    g.restore();
+  } else if (kind === "burst") {
+    // most animals: a round red cell takes on water fast and bursts
+    const sw = clamp(u / 0.7);
+    const r = 44 * (1 + 0.45 * smooth(sw));
+    if (u < 0.75) {
+      circle(g, 0, 0, r, "#e63946", INK, 7);
+      circle(g, 0, 0, r * 0.45, "#f07c86", null);
+      for (let i = 0; i < 6; i++) {
+        const a = i * 1.05 + u * 2, d = r + 26 + 10 * Math.sin(u * 9 + i);
+        g.save(); g.translate(Math.cos(a) * d, Math.sin(a) * d); g.rotate(a + Math.PI / 2);
+        g.beginPath(); g.moveTo(0, -10); g.quadraticCurveTo(9, 4, 0, 10); g.quadraticCurveTo(-9, 4, 0, -10);
+        g.fillStyle = "#4fb4dc"; g.fill(); stroke(3); g.restore();
+      }
+    } else {
+      const k = clamp((u - 0.75) / 0.35);
+      for (let i = 0; i < 7; i++) {
+        const a = i * 0.9 + 0.4, d = 30 + 70 * easeOut(k);
+        g.save(); g.translate(Math.cos(a) * d, Math.sin(a) * d); g.rotate(a * 2.1);
+        g.beginPath(); g.moveTo(-16, -8); g.lineTo(12, -12); g.lineTo(16, 8); g.lineTo(-10, 12); g.closePath();
+        g.fillStyle = "#e63946"; g.fill(); stroke(5); g.restore();
+      }
+      g.font = `800 52px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle";
+      outlined(g, "POP", 0, 0, 52 * (0.6 + 0.4 * backOut(k)), CREAM, INK, 12);
+    }
+  } else if (kind === "sweat") {
+    // a person sweating to cool off: the instinct
+    circle(g, 0, 0, 66, "#f2c9a0", INK, 7);
+    g.beginPath(); g.arc(-22, -8, 6, 0, Math.PI * 2); g.arc(22, -8, 6, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
+    g.beginPath(); g.arc(0, 26, 16, 0.15 * Math.PI, 0.85 * Math.PI); stroke(6);
     for (let i = 0; i < 3; i++) {
-      const y = -110 + i * 26;
-      g.beginPath(); g.moveTo(86, y); g.quadraticCurveTo(100, y + 6, 114, y); stroke(5);
+      const x = [-86, 84, 70][i], y = [-20 + ((u * 50) % 30), 10 + ((u * 40 + 12) % 30), -60 + ((u * 45 + 20) % 30)][i];
+      g.beginPath(); g.moveTo(x, y - 18); g.quadraticCurveTo(x + 13, y + 4, x, y + 12); g.quadraticCurveTo(x - 13, y + 4, x, y - 18);
+      g.fillStyle = "#7fd0ec"; g.fill(); stroke(4);
     }
-  } else if (kind === "noclamp") {
-    // the gold ball held by red clamps, crossed out
-    circle(g, 0, 0, 52, "#f2c14e", INK, 7);
-    for (const sx of [-1, 1]) {
-      g.beginPath(); g.roundRect(sx * 58 - 14, -40, 28, 80, 6); g.fillStyle = "#e63946"; g.fill(); stroke(6);
-      g.beginPath(); g.roundRect(sx * 44 - 12, -12, 24, 24, 4); g.fillStyle = "#e63946"; g.fill(); stroke(5);
-    }
-    circle(g, 0, 0, 112, null, "#e63946", 18);
-    g.beginPath(); g.moveTo(-79, -79); g.lineTo(79, 79); g.lineWidth = 18; g.strokeStyle = "#e63946"; g.stroke();
-  } else if (kind === "glass") {
-    // an empty glass under a dry tap
-    g.beginPath(); g.moveTo(-90, -86); g.lineTo(-10, -86); g.lineTo(-10, -50); g.fillStyle = "#9aa3ad"; g.lineWidth = 18; g.strokeStyle = INK; g.stroke();
-    g.lineWidth = 10; g.strokeStyle = "#9aa3ad"; g.stroke();
-    g.beginPath(); g.moveTo(-44, -6); g.lineTo(-34, 96); g.lineTo(34, 96); g.lineTo(44, -6); g.closePath();
-    g.fillStyle = "rgba(220,240,250,1)"; g.fill(); stroke(7);
-    g.font = `800 64px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle";
-    outlined(g, "?", 60, -60, 64, "#ffffff", INK, 12);
   }
 }
 
@@ -248,7 +270,7 @@ export function drawLabel(g, text, x, y, t, t0, t1, o = {}) {
   const h = size * 1.45;
   g.beginPath();
   g.roundRect(-w / 2, -h / 2, w, h, h / 2);
-  g.fillStyle = o.bg ?? "#ffffff";
+  g.fillStyle = o.bg ?? CREAM;
   g.fill();
   g.lineWidth = 6;
   g.strokeStyle = INK;
@@ -260,7 +282,7 @@ export function drawLabel(g, text, x, y, t, t0, t1, o = {}) {
     g.moveTo(-14, h / 2 - 2);
     g.lineTo(0, h / 2 + 22);
     g.lineTo(14, h / 2 - 2);
-    g.fillStyle = o.bg ?? "#ffffff";
+    g.fillStyle = o.bg ?? CREAM;
     g.fill();
     g.stroke();
   }
@@ -336,7 +358,7 @@ export function drawMark(g, kind, x, y, t, t0, t1) {
   g.scale(sc, sc);
   g.textAlign = "center";
   g.textBaseline = "middle";
-  if (kind === "?") outlined(g, "?", 0, 0, 110, "#ffffff", INK, 16);
+  if (kind === "?") outlined(g, "?", 0, 0, 110, CREAM, INK, 16);
   else if (kind === "!") outlined(g, "!", 0, 0, 120, "#ff4d4d", INK, 16);
   else if (kind === "anger") {
     g.lineCap = "round";
@@ -365,7 +387,7 @@ export function drawMark(g, kind, x, y, t, t0, t1) {
   g.restore();
 }
 
-// Green tick for "done".
+// A teal tick for "done".
 export function drawTick(g, x, y, t, t0, t1) {
   if (t < t0 || t > t1 + 0.2) return;
   const a = t > t1 ? 1 - (t - t1) / 0.2 : 1;
@@ -380,7 +402,7 @@ export function drawTick(g, x, y, t, t0, t1) {
   g.lineTo(-8, 24);
   g.lineTo(34, -26);
   g.lineWidth = 30; g.strokeStyle = INK; g.stroke();
-  g.lineWidth = 17; g.strokeStyle = "#38c96b"; g.stroke();
+  g.lineWidth = 17; g.strokeStyle = TEAL; g.stroke();
   g.restore();
 }
 
@@ -453,7 +475,7 @@ export function drawTimeLabel(g, text, t, t0, t1, icon = "") {
   const w = g.measureText(label).width + 70;
   g.beginPath();
   g.roundRect(-w / 2, -50, w, 100, 50);
-  g.fillStyle = "#ffd23f";
+  g.fillStyle = TEAL;
   g.fill();
   g.lineWidth = 7;
   g.strokeStyle = INK;
@@ -493,4 +515,167 @@ export function drawArrow(g, x0, y0, x1, y1, color, t, t0, t1, o = {}) {
   g.fillStyle = color; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
   g.restore();
   if (o.label) drawLabel(g, o.label, o.lx ?? xm, o.ly ?? ym - 80, t, t0 + 0.15, t1, { size: 50, color: o.labelColor ?? INK });
+}
+
+
+// ---------------- Wild Inside ----------------
+function mixHex(a, b, u) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const ch = (p, k) => (p >> k) & 255;
+  const c = [16, 8, 0].map((k) => Math.round(lerp(ch(pa, k), ch(pb, k), clamp(u))));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+// A thermometer: the red column stands at the temperature, the reading in a pill under it.
+export function drawThermo(g, x, y, temp, t, t0, t1, o = {}) {
+  if (t < t0 || t > t1 + 0.2) return;
+  const a = t > t1 ? 1 - (t - t1) / 0.2 : 1;
+  const sc = backOut((t - t0) / 0.3) * a * (o.scale ?? 1);
+  const lo = o.lo ?? 20, hi = o.hi ?? 55;
+  const u = clamp((temp - lo) / (hi - lo));
+  const col = mixHex("#ffb347", "#ff3d2e", clamp((temp - 34) / 10));
+  g.save();
+  g.translate(x, y);
+  g.scale(sc, sc);
+  g.rotate(o.rot ?? 0);
+  g.lineJoin = "round";
+  // glass
+  g.beginPath(); g.roundRect(-30, -170, 60, 270, 30); g.arc(0, 118, 48, 0, Math.PI * 2);
+  g.fillStyle = CREAM; g.fill();
+  g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.roundRect(-30, -170, 60, 270, 30); g.fillStyle = CREAM; g.fill();
+  // column and bulb
+  const top = lerp(96, -150, u);
+  g.fillStyle = col;
+  g.beginPath(); g.roundRect(-14, top, 28, 118 - top, 14); g.fill();
+  g.beginPath(); g.arc(0, 118, 34, 0, Math.PI * 2); g.fill();
+  // marks
+  g.lineCap = "round";
+  for (let k = 0; k <= 6; k++) { const yy = lerp(96, -150, k / 6); g.beginPath(); g.moveTo(30, yy); g.lineTo(k % 3 ? 44 : 54, yy); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
+  g.restore();
+  if (o.text !== false) drawLabel(g, o.text ?? `${Math.round(temp)}°C`, x, y + 230 * (o.scale ?? 1), t, t0 + 0.08, t1, { size: o.size ?? 58, color: o.color ?? INK });
+}
+
+// A water drop that empties or fills: level 0..1, with a label under it.
+export function drawDrop(g, x, y, level, text, t, t0, t1, o = {}) {
+  if (t < t0 || t > t1 + 0.2) return;
+  const a = t > t1 ? 1 - (t - t1) / 0.2 : 1;
+  const sc = backOut((t - t0) / 0.3) * a * (o.scale ?? 1);
+  g.save();
+  g.translate(x, y);
+  g.scale(sc, sc);
+  const shape = () => {
+    g.beginPath();
+    g.moveTo(0, -120);
+    g.bezierCurveTo(26, -76, 80, -24, 80, 30);
+    g.arc(0, 30, 80, 0, Math.PI, false);
+    g.bezierCurveTo(-80, -24, -26, -76, 0, -120);
+    g.closePath();
+  };
+  shape(); g.fillStyle = CREAM; g.fill();
+  g.save(); shape(); g.clip();
+  const yl = lerp(110, -120, clamp(level));
+  g.beginPath(); g.moveTo(-90, yl);
+  for (let i = 0; i <= 18; i++) g.lineTo(-90 + i * 10, yl + Math.sin(i * 0.9 + t * 6) * 5);
+  g.lineTo(90, 120); g.lineTo(-90, 120); g.closePath();
+  g.fillStyle = o.color ?? "#4fb4dc"; g.fill();
+  g.restore();
+  shape(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+  // a highlight
+  g.beginPath(); g.arc(-34, 36, 20, Math.PI * 0.9, Math.PI * 1.4); g.lineWidth = 9; g.strokeStyle = "rgba(255,255,255,0.8)"; g.stroke();
+  g.restore();
+  if (text) drawLabel(g, text, x, y + 200 * (o.scale ?? 1), t, t0 + 0.08, t1, { size: o.size ?? 56, color: o.labelColor ?? INK });
+}
+
+// A rubber stamp that slams down: "MYTH".
+export function drawStamp(g, text, x, y, t, t0, t1, rot = -0.22) {
+  if (t < t0 || t > t1 + 0.2) return;
+  const a = t > t1 ? 1 - (t - t1) / 0.2 : 1;
+  const k = clamp((t - t0) / 0.14);
+  const sc = lerp(2.4, 1, easeOut(k)) * (1 + 0.05 * Math.exp(-(t - t0 - 0.14) * 20) * (k >= 1 ? 1 : 0));
+  g.save();
+  g.globalAlpha = a * clamp(k * 2);
+  g.translate(x, y);
+  g.rotate(rot);
+  g.scale(sc, sc);
+  const size = 96;
+  g.font = `800 ${size}px ${FONT}`;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  const w = g.measureText(text).width + 70, h = size * 1.35;
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 18);
+  g.lineWidth = 26; g.strokeStyle = INK; g.stroke();
+  g.lineWidth = 14; g.strokeStyle = "#e63946"; g.stroke();
+  outlined(g, text, 0, 6, size, "#e63946", INK, 14);
+  g.restore();
+}
+
+// Blowing sand: fast streaks and grains across the frame, placed by the frame number.
+export function drawSand(g, t, amt, dir = -1) {
+  if (amt <= 0.01) return;
+  const f = Math.floor(t * 30);
+  g.save();
+  g.lineCap = "round";
+  const n = Math.round(110 * amt);
+  for (let pass = 0; pass < 2; pass++) {
+    g.beginPath();
+    for (let i = pass; i < n; i += 2) {
+      const x = hash(i * 7.31 + f * 0.917) * (W + 600) - 300, y = hash(i * 3.17 + f * 1.31) * H;
+      const len = 90 + hash(i * 1.9) * 160;
+      g.moveTo(x, y);
+      g.lineTo(x - dir * len, y + len * 0.12);
+    }
+    g.strokeStyle = pass ? `rgba(196,140,84,${0.5 * amt})` : `rgba(246,226,186,${0.6 * amt})`;
+    g.lineWidth = pass ? 5 : 7;
+    g.stroke();
+  }
+  g.fillStyle = `rgba(150,104,62,${0.75 * amt})`;
+  for (let i = 0; i < n * 2; i++) {
+    const x = hash(i * 5.7 + f * 0.37) * W, y = hash(i * 2.9 + f * 0.71) * H;
+    g.fillRect(x, y, 5, 5);
+  }
+  g.restore();
+}
+
+// The scan line: a bright cyan bar across the frame at height y (it glows a little above and below).
+export function drawScan(g, y, amt = 1) {
+  if (amt <= 0.01) return;
+  g.save();
+  const grd = g.createLinearGradient(0, y - 70, 0, y + 70);
+  grd.addColorStop(0, "rgba(92,225,230,0)");
+  grd.addColorStop(0.5, `rgba(92,225,230,${0.45 * amt})`);
+  grd.addColorStop(1, "rgba(92,225,230,0)");
+  g.fillStyle = grd;
+  g.fillRect(0, y - 70, W, 140);
+  g.fillStyle = `rgba(220,255,255,${0.95 * amt})`;
+  g.fillRect(0, y - 4, W, 8);
+  g.restore();
+}
+
+// Stars, for the night.
+export function drawStars(g, amt) {
+  if (amt <= 0.01) return;
+  g.save();
+  for (let i = 0; i < 90; i++) {
+    const x = hash(i * 3.1) * W, y = hash(i * 7.7) * H * 0.42;
+    const r = 1.5 + 2.5 * hash(i * 1.3);
+    g.globalAlpha = amt * (0.5 + 0.5 * hash(i * 5.3));
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = "#fff6e5"; g.fill();
+  }
+  g.restore();
+}
+
+// A name tag's little X-ray tick-box marker: a teal ring that pings out from a point (what is being named).
+export function drawPing(g, x, y, t, t0, t1) {
+  if (t < t0 || t > t1) return;
+  const u = ((t - t0) / 0.9) % 1;
+  g.save();
+  g.globalAlpha = (1 - u) * clamp((t1 - t) / 0.2);
+  g.beginPath(); g.arc(x, y, 20 + 70 * easeOut(u), 0, Math.PI * 2);
+  g.lineWidth = 8; g.strokeStyle = TEAL; g.stroke();
+  g.restore();
+  g.save();
+  g.beginPath(); g.arc(x, y, 12 * backOut(clamp((t - t0) / 0.25)), 0, Math.PI * 2);
+  g.fillStyle = TEAL; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
+  g.restore();
 }

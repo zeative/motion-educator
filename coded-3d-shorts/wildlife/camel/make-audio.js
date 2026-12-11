@@ -173,37 +173,6 @@ function scratch({ seed = 17 }) {
   for (let i = 0; i < n; i++) { const t = i / SR; y[i] *= Math.sin(Math.PI * Math.min(1, t / 0.11)) * (0.6 + 0.4 * Math.sin(t * 260)); }
   return peakTo(y, 1);
 }
-// rewind: tape spun backwards, a warbling whine that climbs, with chatter
-function rewind({ dur = 0.7, seed = 19 }) {
-  const n = N(dur + 0.08), x = new Float32Array(n), nz = svf(noise(n, seed), 2400, 1.4);
-  let ph = 0;
-  for (let i = 0; i < n; i++) {
-    const t = i / SR, u = Math.min(1, t / dur);
-    const f = (260 + 1500 * Math.pow(u, 1.3)) * (1 + 0.12 * Math.sin(2 * Math.PI * 13 * t));
-    ph += f / SR;
-    const saw = 2 * (ph - Math.floor(ph)) - 1;
-    const chatter = 0.6 + 0.4 * Math.sign(Math.sin(2 * Math.PI * 24 * t));
-    const env = Math.min(1, t / 0.04) * Math.min(1, Math.max(0, (dur + 0.08 - t) / 0.1));
-    x[i] = env * chatter * (0.55 * saw + 0.8 * nz[i]);
-  }
-  return peakTo(svf(x, 3200, 0.7, "low"), 1);
-}
-
-// thunder: a sharp crack, then a long low rumble that rolls
-function thunder({ dur = 2.4, seed = 23 }) {
-  const n = N(dur), r = rng(seed);
-  const crack = svf(noise(n, seed), 3200, 0.6, "high");
-  const rumble = svf(noise(n, seed + 1), (t) => 90 + 60 * Math.exp(-t / 0.5), 0.8, "low");
-  const y = new Float32Array(n);
-  const rolls = [0.05, 0.35 + 0.2 * r(), 0.8 + 0.3 * r(), 1.3 + 0.3 * r()];
-  for (let i = 0; i < n; i++) {
-    const t = i / SR;
-    let roll = 0;
-    for (const t0 of rolls) if (t > t0) roll += Math.exp(-(t - t0) / 0.35) * (1 - Math.exp(-(t - t0) / 0.04));
-    y[i] = crack[i] * 1.6 * Math.exp(-t / 0.05) * (1 - Math.exp(-t / 0.0008)) + rumble[i] * 9 * roll * Math.min(1, (dur - t) / 0.5);
-  }
-  return peakTo(y, 1);
-}
 // wind: band noise whose band wanders, in gusts
 function wind({ dur = 3, seed = 29, strong = false }) {
   const n = N(dur), r = rng(seed), g1 = 0.7 + r(), g2 = 1.9 + r();
@@ -215,52 +184,145 @@ function wind({ dur = 3, seed = 29, strong = false }) {
   }
   return peakTo(y, 1);
 }
-// rain: a wash of tiny ticks over soft hiss
-function rain({ dur = 3, seed = 31 }) {
-  const n = N(dur), x = new Float32Array(n), r = rng(seed);
-  for (let k = 0, cnt = Math.round(900 * dur); k < cnt; k++) {
-    const i0 = Math.floor(r() * n), len = N(0.002 + 0.002 * r()), a = 0.2 + 0.8 * r() * r();
-    for (let i = 0; i < len && i0 + i < n; i++) x[i0 + i] += a * (1 - i / len) * (i % 2 ? 1 : -1);
+
+// ---------------- Wild Inside: the channel's own sounds ----------------
+// a soft pluck (a thumb piano's tine): a sine with a quick bright partial, and a slow decay
+function pluck(x, i0, f, amp, decay = 0.5) {
+  for (let i = 0; i0 + i < x.length; i++) {
+    const t = i / SR;
+    if (t > decay * 7) break;
+    const a = (1 - Math.exp(-t / 0.002)) * Math.exp(-t / decay);
+    x[i0 + i] += amp * a * (Math.sin(2 * Math.PI * f * t) + 0.35 * Math.sin(2 * Math.PI * f * 2.76 * t) * Math.exp(-t / 0.05)
+      + 0.12 * Math.sin(2 * Math.PI * f * 5.4 * t) * Math.exp(-t / 0.02));
   }
-  const drops = svf(x, 4200, 0.7);
-  const bed = svf(noise(n, seed + 3), 6000, 0.6);
-  const y = new Float32Array(n);
+}
+// sting: the channel's signature, three warm plucks climbing, then a breath of shimmer (about a second)
+function sting({ seed = 43 }) {
+  const n = N(1.5), x = new Float32Array(n);
+  [[0.0, 220.0, 0.9], [0.13, 261.63, 0.8], [0.26, 329.63, 0.85], [0.26, 164.81, 0.35]].forEach(([t0, f, a]) => pluck(x, N(t0), f, a, 0.32));
+  const sh = svf(noise(n, seed), (t) => 5200 + 2600 * Math.min(1, t / 0.9), 3.5);
   for (let i = 0; i < n; i++) {
     const t = i / SR;
-    y[i] = (drops[i] * 1.5 + bed[i] * 0.5) * Math.min(1, t / 0.6) * Math.min(1, Math.max(0, (dur - t) / 0.8));
+    const env = t < 0.22 ? 0 : Math.min(1, (t - 0.22) / 0.25) * Math.exp(-Math.max(0, t - 0.5) / 0.3);
+    x[i] += 1.6 * sh[i] * env * (0.6 + 0.4 * Math.sin(t * 60));
+  }
+  return peakTo(x, 1);
+}
+// scan: the X-ray passing, a glassy chord gliding up through a band of air (rev: it climbs from low, slower;
+// down: it falls away)
+function scan({ dur = 0.8, rev = false, down = false, seed = 47 }) {
+  const n = N(dur + 0.25), x = new Float32Array(n);
+  const air = svf(noise(n, seed), (t) => { const u = Math.min(1, t / dur); return down ? 4800 - 3200 * u : (rev ? 900 : 1600) + 4200 * u * u; }, 4);
+  const ph = [0, 0, 0];
+  for (let i = 0; i < n; i++) {
+    const t = i / SR, u = Math.min(1, t / dur);
+    const base = down ? 1320 - 560 * u : rev ? 330 + 760 * Math.pow(u, 1.4) : 660 + 660 * u;
+    [1, 1.5, 2.01].forEach((k, j) => { ph[j] += (2 * Math.PI * base * k) / SR; x[i] += (0.32 / (j + 1)) * Math.sin(ph[j]); });
+    const env = Math.min(1, t / 0.05) * Math.min(1, Math.max(0, (dur + 0.25 - t) / 0.25)) * (0.85 + 0.15 * Math.sin(t * 90));
+    x[i] = env * (x[i] + 1.5 * air[i]);
+  }
+  return peakTo(x, 1);
+}
+// heart: a soft lub-dub
+function heart({ seed = 53 }) {
+  const n = N(0.5), x = new Float32Array(n), nz = svf(noise(n, seed), 140, 0.9, "low");
+  for (const [t0, a] of [[0, 1], [0.17, 0.7]]) {
+    let ph = 0;
+    for (let i = N(t0); i < n; i++) {
+      const t = i / SR - t0;
+      ph += (2 * Math.PI * (48 + 26 * Math.exp(-t / 0.02))) / SR;
+      x[i] += a * (1 - Math.exp(-t / 0.004)) * Math.exp(-t / 0.07) * (Math.sin(ph) + 2.2 * nz[i]);
+    }
+  }
+  return peakTo(x, 1);
+}
+// step: a soft foot pressing into sand
+function step({ seed = 59 }) {
+  const n = N(0.16), r = rng(seed), x = noise(n, seed);
+  for (let i = 0; i < n; i++) { const t = i / SR; x[i] *= (r() < 0.25 ? 1.8 : 1) * (1 - Math.exp(-t / 0.006)) * Math.exp(-t / 0.045); }
+  const y = svf(x, 900 + 500 * r(), 0.7, "low");
+  return peakTo(y, 1);
+}
+// sandhiss: sand running over sand, in gusts
+function sandhiss({ dur = 3, seed = 61 }) {
+  const g = pour({ dur, seed });
+  const hi = svf(noise(g.length, seed + 2), 6500, 0.8);
+  const y = new Float32Array(g.length);
+  for (let i = 0; i < y.length; i++) {
+    const t = i / SR;
+    const gust = 0.6 + 0.4 * Math.sin(t * 1.9 + 0.5) * Math.sin(t * 0.8);
+    y[i] = gust * (0.7 * g[i] + 0.9 * hi[i]) * Math.min(1, t / 0.5) * Math.min(1, Math.max(0, (dur + 0.3 - t) / 0.6));
   }
   return peakTo(y, 1);
 }
-// zap: the strike running down the cable, a crackling buzz that falls
-function zap({ dur = 1.0, seed = 37 }) {
-  const n = N(dur), x = new Float32Array(n), r = rng(seed);
-  let ph = 0;
-  for (let i = 0; i < n; i++) {
-    const t = i / SR, u = t / dur;
-    ph += (180 - 90 * u) / SR;
-    const saw = 2 * (ph - Math.floor(ph)) - 1;
-    const crackle = r() < 0.02 ? (r() * 2 - 1) * 2 : 0;
-    x[i] = (0.6 * saw + crackle + 0.3 * (r() * 2 - 1)) * Math.min(1, t / 0.01) * Math.pow(1 - u, 1.4);
-  }
-  return peakTo(svf(x, 2600, 0.6, "band"), 1);
+// squish: something soft pressing shut (a nostril closing; low: the hump slumping)
+function squish({ low = false, seed = 67 }) {
+  const n = N(low ? 0.5 : 0.28), x = noise(n, seed);
+  const y = svf(x, (t) => (low ? 700 : 1600) * Math.exp(-t / (low ? 0.2 : 0.09)) + (low ? 90 : 300), 3);
+  for (let i = 0; i < n; i++) { const t = i / SR; y[i] *= (1 - Math.exp(-t / 0.01)) * Math.exp(-t / (low ? 0.15 : 0.07)); }
+  return peakTo(y, 1);
 }
-// groan: steel and concrete straining, a low wobbling creak
-function groan({ dur = 1.4, seed = 41 }) {
-  const n = N(dur), x = new Float32Array(n), r = rng(seed);
-  let ph = 0;
-  for (let i = 0; i < n; i++) {
-    const t = i / SR, u = t / dur;
-    ph += (62 + 18 * Math.sin(t * 5.3) + 10 * Math.sin(t * 13.1)) / SR;
-    const saw = 2 * (ph - Math.floor(ph)) - 1;
-    x[i] = (saw + 0.2 * (r() * 2 - 1)) * Math.sin(Math.PI * Math.min(1, u)) * (0.7 + 0.3 * Math.sin(t * 31));
+// wipe: a soft swipe (the third eyelid)
+function wipe({ seed = 71 }) {
+  const n = N(0.3), y = svf(noise(n, seed), (t) => 2200 + 3600 * (t / 0.3), 1.8);
+  for (let i = 0; i < n; i++) y[i] *= Math.pow(Math.sin(Math.PI * (i / n)), 2);
+  return peakTo(y, 1);
+}
+// crunch: a bite through dry twigs: a cluster of cracks
+function crunch({ seed = 73 }) {
+  const n = N(0.22), x = new Float32Array(n), r = rng(seed);
+  for (let k = 0; k < 9; k++) {
+    const i0 = Math.floor(Math.pow(r(), 1.5) * N(0.16)), len = N(0.004 + 0.01 * r()), a = 0.4 + 0.6 * r();
+    for (let i = 0; i < len && i0 + i < n; i++) x[i0 + i] += a * (r() * 2 - 1) * (1 - i / len);
   }
-  return peakTo(svf(x, 420, 1.8, "band"), 1);
+  return peakTo(svf(x, 2600, 0.8), 1);
+}
+// slide: something hard sliding down a tube
+function slide({ dur = 1.5, seed = 79 }) {
+  const n = N(dur), y = svf(noise(n, seed), (t) => 2400 - 1700 * Math.min(1, t / dur), 6);
+  for (let i = 0; i < n; i++) { const t = i / SR; y[i] *= Math.min(1, t / 0.08) * Math.min(1, Math.max(0, (dur - t) / 0.3)) * (0.7 + 0.3 * Math.sin(t * 40)); }
+  return peakTo(y, 1);
+}
+// gulp: a swallow, a low bubble that drops
+function gulp({ seed = 83 }) {
+  const n = N(0.3), x = new Float32Array(n), r = rng(seed);
+  let ph = 0;
+  const p = 0.9 + 0.2 * r();
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    ph += (2 * Math.PI * (210 - 120 * Math.min(1, t / 0.12)) * p) / SR;
+    x[i] = (1 - Math.exp(-t / 0.008)) * Math.exp(-t / 0.07) * Math.sin(ph);
+  }
+  const w = pour({ dur: 0.12, water: true, seed });
+  for (let i = 0; i < w.length && i < n; i++) x[i] += 0.25 * w[i];
+  return peakTo(x, 1);
+}
+// sizzle: heat, a faint crackle in high air
+function sizzle({ dur = 1.2, seed = 89 }) {
+  const n = N(dur), r = rng(seed), x = svf(noise(n, seed), 7000, 1.2);
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    x[i] *= (0.5 + (r() < 0.004 ? 6 : 0)) * Math.min(1, t / 0.2) * Math.min(1, Math.max(0, (dur - t) / 0.4));
+  }
+  return peakTo(x, 1);
+}
+// drip: sweat, a few drops
+function drip({ dur = 1.5, seed = 97 }) {
+  const n = N(dur + 0.1), x = new Float32Array(n), r = rng(seed);
+  for (let k = 0, cnt = Math.max(2, Math.round(dur * 2.2)); k < cnt; k++) {
+    const i0 = Math.floor(r() * N(dur)), f0 = 900 + 700 * r(), len = N(0.06);
+    for (let i = 0; i < len && i0 + i < n; i++) {
+      const t = i / SR;
+      x[i0 + i] += Math.sin(2 * Math.PI * f0 * (1 + 9 * t) * t) * Math.exp(-t / 0.018);
+    }
+  }
+  return peakTo(x, 1);
 }
 
-const SYNTH = { pop, tick, whoosh, thump, hiss, pour, splash, scratch, rewind, thunder, wind, rain, zap, groan };
+const SYNTH = { pop, tick, whoosh, thump, hiss, pour, splash, scratch, wind, sting, scan, heart, step, sandhiss, squish, wipe, crunch, slide, gulp, sizzle, drip };
 // how loud each kind sits under the voice (before the per-event gain)
-const LEVEL = { pop: 0.32, tick: 0.2, whoosh: 0.22, thump: 0.5, hiss: 0.07, pour: 0.2, splash: 0.2, scratch: 0.1, rewind: 0.3,
-  thunder: 0.5, wind: 0.12, rain: 0.07, zap: 0.22, groan: 0.2 };
+const LEVEL = { pop: 0.28, tick: 0.18, whoosh: 0.22, thump: 0.42, hiss: 0.07, pour: 0.2, splash: 0.22, scratch: 0.08, wind: 0.13,
+  sting: 0.42, scan: 0.17, heart: 0.3, step: 0.1, sandhiss: 0.09, squish: 0.16, wipe: 0.08, crunch: 0.17, slide: 0.08, gulp: 0.26, sizzle: 0.06, drip: 0.12 };
 
 // ---------------- place, duck, mix ----------------
 const film = await openFilm({ quiet: true });

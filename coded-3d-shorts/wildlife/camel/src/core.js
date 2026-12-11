@@ -1,4 +1,4 @@
-// The toon renderer and the ink line.
+// The toon renderer and the ink line (Wild Inside: warm desert tones, brown ink, and the X-ray).
 //
 // Pass 1 (colour): every mesh is drawn in flat colour, three tones per colour chosen by the way its face points.
 // Pass 2 (normal + id): every inked mesh writes its view-space normal and its own id; depth comes along.
@@ -15,7 +15,20 @@ export const shared = {
   uLight: { value: new THREE.Vector3(0.42, 0.9, 0.55).normalize() },
   // the tower bends instead of tipping: every vertex of a bending material moves sideways by bend * (height / H)^2
   uBend: { value: new THREE.Vector3(0, 0, 400) },
+  // X-ray: where dot(uScan.xyz, worldPos) < uScan.w the skin turns to ghost and the glow structures show.
+  uXray: { value: 0 },
+  uScan: { value: new THREE.Vector4(0, 0, 1, -1e6) },
+  uScanBand: { value: 0 },          // brightness of the moving scan line on the skin
+  uPush: { value: 1.6 },            // how far ghost skin is pushed back (metres) so what is inside draws in front
+  uFloor: { value: 0 },             // the ground under the animal: legs (below floor + 0.5 m) are not pushed
+  uTime: { value: 0 },
 };
+
+// ids at or above GLOW_ID are glow structures: the wash skips them, so they stay bright inside a dark X-ray.
+export const GLOW_ID = 1000;
+// Ghost skin ids sit at uId + GHOST_OFF: above every glow id and still exact in a half float (below 2048).
+export const GHOST_OFF = 1300;
+let nextGlowId = GLOW_ID;
 
 let nextId = 1;
 export const INK_LAYER = 1;
@@ -25,8 +38,15 @@ varying vec3 vVN;
 varying vec3 vWN;
 varying vec2 vUv;
 varying vec3 vCol;
+varying vec3 vWP;
+varying vec3 vVP;
 uniform vec3 uBend;
 uniform float uBendOn;
+uniform float uSkin;
+uniform float uXray;
+uniform vec4 uScan;
+uniform float uPush;
+uniform float uFloor;
 void main() {
   vUv = uv;
   #ifdef USE_COLOR
@@ -43,7 +63,17 @@ void main() {
     wp.x += uBend.x * h * h;
     wp.z += uBend.y * h * h;
   }
-  gl_Position = projectionMatrix * viewMatrix * wp;
+  vWP = wp.xyz;
+  vec4 vp = viewMatrix * wp;
+  if (uSkin > 0.5 && uXray > 0.001) {
+    // ghost skin slides back along the line of sight: same place on screen, but behind what is inside it
+    float scanned = step(dot(uScan.xyz, wp.xyz), uScan.w);
+    float k = uXray * scanned * smoothstep(uFloor + 0.45, uFloor + 0.85, wp.y);
+    float len = length(vp.xyz);
+    vp.xyz *= (len + uPush * k) / max(len, 1e-4);
+  }
+  vVP = vp.xyz;
+  gl_Position = projectionMatrix * vp;
 }`;
 
 const FRAG = /* glsl */ `
@@ -56,16 +86,37 @@ uniform float uUseMap;
 uniform float uFlat;
 uniform float uOpacity;
 uniform float uLift;
+uniform float uSkin;
+uniform float uGlow;
+uniform float uXray;
+uniform vec4 uScan;
+uniform float uScanBand;
+uniform float uTime;
 varying vec3 vVN;
 varying vec3 vWN;
 varying vec2 vUv;
 varying vec3 vCol;
+varying vec3 vWP;
+varying vec3 vVP;
 void main() {
   vec3 vn = normalize(vVN);
   vec3 wn = normalize(vWN);
   if (!gl_FrontFacing) { vn = -vn; wn = -wn; }
+  float scanned = step(dot(uScan.xyz, vWP), uScan.w);
+  float xr = uXray * scanned;
+  // glow structures exist only where the scan has passed
+  if (uGlow > 0.5 && xr < 0.5) discard;
   if (uMode > 0.5) {
-    gl_FragColor = vec4(vn, uId);
+    // scanned ghost skin moves its id up past GLOW_ID too: it keeps its own outline but the wash leaves it alone
+    gl_FragColor = vec4(vn, uId + ((uSkin > 0.5 && xr > 0.5) ? ${GHOST_OFF.toFixed(1)} : 0.0));
+    return;
+  }
+  float fres = 1.0 - abs(dot(vn, normalize(-vVP)));
+  if (uGlow > 0.5) {
+    vec3 g = uColor * vCol;
+    g = mix(g, vec3(1.0), 0.55 * pow(fres, 2.2));
+    g += uLift;
+    gl_FragColor = vec4(g, 1.0);
     return;
   }
   vec3 base = uColor * vCol;
@@ -74,12 +125,20 @@ void main() {
   if (uFlat > 0.5) {
     c = base;
   } else {
+    // three warm tones: sunlit (toward a warm white), mid, and a warm reddish shade
     float d = dot(wn, uLight);
-    if (d > 0.62) c = base + (1.0 - base) * 0.10;
-    else if (d > 0.0) c = base * 0.93;
-    else c = base * vec3(0.76, 0.78, 0.86);
+    if (d > 0.62) c = base + (vec3(1.0, 0.97, 0.9) - base) * 0.12;
+    else if (d > 0.0) c = base * 0.94;
+    else c = base * vec3(0.84, 0.74, 0.68);
   }
   c += uLift;
+  if (uSkin > 0.5 && uXray > 0.001) {
+    // ghost skin: deep teal with a bright cyan rim, and the scan line where it is passing now
+    vec3 ghost = mix(vec3(0.11, 0.31, 0.35), vec3(0.62, 0.98, 1.0), pow(fres, 2.4));
+    c = mix(c, ghost, xr);
+    float band = 1.0 - smoothstep(0.0, 0.06, abs(dot(uScan.xyz, vWP) - uScan.w));
+    c = mix(c, vec3(0.75, 1.0, 1.0), band * uScanBand * uXray);
+  }
   gl_FragColor = vec4(c, uOpacity);
 }`;
 
@@ -105,6 +164,10 @@ export function toon(color, o = {}) {
       uLift: { value: 0 },
       uBend: shared.uBend,
       uBendOn: { value: o.bend ? 1 : 0 },
+      uSkin: { value: o.skin ? 1 : 0 },
+      uGlow: { value: 0 },
+      uXray: shared.uXray, uScan: shared.uScan, uScanBand: shared.uScanBand, uPush: shared.uPush,
+      uFloor: shared.uFloor, uTime: shared.uTime,
     },
   });
   if (o.polygonOffset) {
@@ -112,6 +175,15 @@ export function toon(color, o = {}) {
     m.polygonOffsetFactor = -1;
     m.polygonOffsetUnits = -4;
   }
+  return m;
+}
+
+// A glow structure: seen only inside the X-ray, flat bright colour with a white rim, its own outline, and an id
+// at or above GLOW_ID so the wash leaves it alone.
+export function glow(color, o = {}) {
+  const m = toon(color, o);
+  m.uniforms.uGlow.value = 1;
+  m.uniforms.uId.value = nextGlowId++;
   return m;
 }
 
@@ -152,6 +224,7 @@ varying vec2 vUv;
 void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
 const EDGE_FRAG = /* glsl */ `
+// (GLOW_ID is spliced in below, for the glow mask)
 uniform sampler2D tColor;
 uniform sampler2D tNorm;
 uniform sampler2D tDepth;
@@ -160,32 +233,50 @@ uniform float thick;
 uniform vec3 ink;
 uniform float cNear;
 uniform float cFar;
+uniform float shimmer;
+uniform float shimmerZ;
+uniform float time;
+uniform float fogAmt;
+uniform float fogDist;
+uniform vec3 fogCol;
 varying vec2 vUv;
 float linZ(vec2 uv) {
   float d = texture2D(tDepth, uv).x;
   return (cNear * cFar) / (cFar - d * (cFar - cNear));
 }
 void main() {
-  vec3 c = texture2D(tColor, vUv).rgb;
-  vec4 n0 = texture2D(tNorm, vUv);
-  float z0 = linZ(vUv);
+  vec2 uv = vUv;
+  // heat shimmer: far away (the horizon) the picture wobbles sideways in thin bands
+  if (shimmer > 0.0) {
+    float zf = linZ(vUv);
+    float k = shimmer * smoothstep(shimmerZ, shimmerZ * 2.5, zf);
+    uv.x += k * texel.x * 5.0 * sin(vUv.y * 520.0 + time * 7.0) * sin(vUv.y * 37.0 - time * 2.3);
+  }
+  vec3 c = texture2D(tColor, uv).rgb;
+  vec4 n0 = texture2D(tNorm, uv);
+  float z0 = linZ(uv);
   float e = 0.0;
   vec2 dirs[8];
   dirs[0] = vec2(1.0, 0.0); dirs[1] = vec2(-1.0, 0.0); dirs[2] = vec2(0.0, 1.0); dirs[3] = vec2(0.0, -1.0);
   dirs[4] = vec2(0.7, 0.7); dirs[5] = vec2(-0.7, 0.7); dirs[6] = vec2(0.7, -0.7); dirs[7] = vec2(-0.7, -0.7);
   for (int i = 0; i < 8; i++) {
-    vec4 n1 = texture2D(tNorm, vUv + dirs[i] * texel * thick);
+    vec4 n1 = texture2D(tNorm, uv + dirs[i] * texel * thick);
     if (abs(n1.a - n0.a) > 0.5) { e = 1.0; break; }
     if (n0.a > 0.5 && dot(n0.xyz, n1.xyz) < 0.72) e = 1.0;
   }
   if (e < 1.0 && n0.a > 0.5) {
     vec2 ax = vec2(texel.x * thick, 0.0);
     vec2 ay = vec2(0.0, texel.y * thick);
-    float lx = abs(linZ(vUv + ax) + linZ(vUv - ax) - 2.0 * z0);
-    float ly = abs(linZ(vUv + ay) + linZ(vUv - ay) - 2.0 * z0);
+    float lx = abs(linZ(uv + ax) + linZ(uv - ax) - 2.0 * z0);
+    float ly = abs(linZ(uv + ay) + linZ(uv - ay) - 2.0 * z0);
     if (max(lx, ly) > 0.05 * z0) e = 1.0;
   }
-  gl_FragColor = vec4(mix(c, ink, e), 1.0);
+  vec3 col = mix(c, ink, e);
+  // blowing sand: far things fade into the storm
+  if (fogAmt > 0.0) col = mix(col, fogCol, fogAmt * (1.0 - exp(-z0 / fogDist)));
+  // alpha 0 marks glow structures: the wash in the last pass skips them
+  float mask = n0.a > ${(GLOW_ID - 0.5).toFixed(1)} ? 0.0 : 1.0;
+  gl_FragColor = vec4(col, mask);
 }`;
 
 const OUT_FRAG = /* glsl */ `
@@ -194,6 +285,9 @@ uniform sampler2D tOver;
 uniform vec3 tintMul;
 uniform vec3 tintAdd;
 uniform float tintAmt;
+uniform vec3 tint2Mul;
+uniform vec3 tint2Add;
+uniform float washY;
 uniform float glitch;
 uniform float seed;
 uniform float useOver;
@@ -209,12 +303,15 @@ void main() {
     float roll = fract(seed * 0.37);
     if (abs(uv.y - roll) < 0.02 * glitch) uv.x += 0.03 * glitch;
   }
-  vec3 col = texture2D(tInk, uv).rgb;
+  vec4 src = texture2D(tInk, uv);
+  vec3 col = src.rgb;
   if (glitch > 0.0) {
     col.r = texture2D(tInk, uv + vec2(0.006 * glitch, 0.0)).r;
     col.b = texture2D(tInk, uv - vec2(0.006 * glitch, 0.0)).b;
   }
-  col = mix(col, col * tintMul + tintAdd, tintAmt);
+  // below washY (a line across the frame) a second wash: the X-ray as the scan bar sweeps it in
+  if (vUv.y < washY) col = mix(col, col * tint2Mul + tint2Add, src.a);
+  else col = mix(col, col * tintMul + tintAdd, tintAmt * src.a);
   if (useOver > 0.5) {
     vec4 ov = texture2D(tOver, uv);
     col = mix(col, ov.rgb, ov.a);
@@ -252,8 +349,10 @@ export function createCore(canvas, { ss = 2, clear = 0xbfe3d4 } = {}) {
     vertexShader: FS_VERT, fragmentShader: EDGE_FRAG, depthTest: false, depthWrite: false,
     uniforms: {
       tColor: { value: colorRT.texture }, tNorm: { value: normRT.texture }, tDepth: { value: depthTex },
-      texel: { value: new THREE.Vector2(1 / RW, 1 / RH) }, thick: { value: 1.35 * ss },
-      ink: { value: new THREE.Color(0x1d1e22) }, cNear: { value: 1 }, cFar: { value: 100 },
+      texel: { value: new THREE.Vector2(1 / RW, 1 / RH) }, thick: { value: 1.1 * ss },
+      ink: { value: new THREE.Color(0x3a2a1f) }, cNear: { value: 1 }, cFar: { value: 100 },
+      shimmer: { value: 0 }, shimmerZ: { value: 60 }, time: { value: 0 },
+      fogAmt: { value: 0 }, fogDist: { value: 30 }, fogCol: { value: new THREE.Color(0xd9b27c) },
     },
   });
 
@@ -269,6 +368,7 @@ export function createCore(canvas, { ss = 2, clear = 0xbfe3d4 } = {}) {
     uniforms: {
       tInk: { value: inkRT.texture }, tOver: { value: overTex },
       tintMul: { value: new THREE.Color(1, 1, 1) }, tintAdd: { value: new THREE.Color(0, 0, 0) }, tintAmt: { value: 0 },
+      tint2Mul: { value: new THREE.Color(1, 1, 1) }, tint2Add: { value: new THREE.Color(0, 0, 0) }, washY: { value: -1 },
       glitch: { value: 0 }, seed: { value: 0 }, useOver: { value: 1 },
     },
   });
@@ -291,8 +391,15 @@ export function createCore(canvas, { ss = 2, clear = 0xbfe3d4 } = {}) {
     camera.layers.set(0);
     shared.uMode.value = 0;
     // 3. ink
-    edgeMat.uniforms.cNear.value = camera.near;
-    edgeMat.uniforms.cFar.value = camera.far;
+    const eu = edgeMat.uniforms;
+    eu.cNear.value = camera.near;
+    eu.cFar.value = camera.far;
+    eu.shimmer.value = post.shimmer ?? 0;
+    eu.shimmerZ.value = post.shimmerZ ?? 60;
+    eu.time.value = post.time ?? 0;
+    eu.fogAmt.value = post.fogAmt ?? 0;
+    eu.fogDist.value = post.fogDist ?? 30;
+    eu.fogCol.value.setHex(post.fogCol ?? 0xd9b27c);
     quad.material = edgeMat;
     renderer.setRenderTarget(inkRT);
     renderer.render(fsScene, fsCam);
@@ -302,6 +409,9 @@ export function createCore(canvas, { ss = 2, clear = 0xbfe3d4 } = {}) {
     u.tintMul.value.setRGB(...(post.tintMul ?? [1, 1, 1]));
     u.tintAdd.value.setRGB(...(post.tintAdd ?? [0, 0, 0]));
     u.tintAmt.value = post.tintAmt ?? 0;
+    u.tint2Mul.value.setRGB(...(post.tint2Mul ?? [1, 1, 1]));
+    u.tint2Add.value.setRGB(...(post.tint2Add ?? [0, 0, 0]));
+    u.washY.value = post.washY ?? -1;
     u.glitch.value = post.glitch ?? 0;
     u.seed.value = post.seed ?? 0;
     u.useOver.value = post.useOver ?? 1;
@@ -312,3 +422,6 @@ export function createCore(canvas, { ss = 2, clear = 0xbfe3d4 } = {}) {
 
   return { renderer, render, overlay, ctx: overlay.getContext("2d"), RW, RH };
 }
+
+// How many ids are in use (toon ids must stay below GLOW_ID, glow ids below GLOW_ID + GHOST_OFF).
+export const idCounts = () => ({ toon: nextId, glow: nextGlowId });
